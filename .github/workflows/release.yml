@@ -48,15 +48,29 @@ jobs:
         run: |
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
-          elif [ -f "google-services.json" ] && [ ! -f "app/google-services.json" ]; then
+          elif [ -f "app/google-services.json" ]; then
+            echo "app/google-services.json already present and preserved."
+          elif [ -f "google-services.json" ]; then
             cp google-services.json app/google-services.json
-          elif [ -f "googleservice.json" ] && [ ! -f "app/google-services.json" ]; then
-            cp googleservice.json app/google-services.json
           fi
 
       - name: Configure debug keystore
         run: |
-          echo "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" | base64 -d > debug.keystore
+          if [ ! -f "debug.keystore" ]; then
+            if [ -f "debug.keystore.base64" ]; then
+              base64 -d debug.keystore.base64 > debug.keystore
+            else
+              keytool -genkeypair -v \
+                -keystore debug.keystore \
+                -storepass android \
+                -alias androiddebugkey \
+                -keypass android \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US"
+            fi
+          fi
 
 
       - name: Resolve release version
