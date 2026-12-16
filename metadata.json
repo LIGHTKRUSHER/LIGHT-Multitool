@@ -1,0 +1,6 @@
+{
+  "name": "LIGHT Multitool",
+  "description": "Precision optical, hardware sensor, acoustic, and system diagnostics multitool for Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,290 @@
+package com.example
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.FlashlightOn
+import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.FlashlightOn
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.ui.light.LightStudioScreen
+import com.example.ui.light.LightViewModel
+import com.example.ui.sensors.SensorsScreen
+import com.example.ui.sensors.SensorsViewModel
+import com.example.ui.system.SystemScreen
+import com.example.ui.system.SystemViewModel
+import com.example.ui.theme.LightMultitoolTheme
+import com.example.ui.tools.ToolsScreen
+import com.example.ui.tools.ToolsViewModel
+import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+
+@Serializable
+sealed interface AppRoute {
+    @Serializable
+    data object Light : AppRoute
+
+    @Serializable
+    data object Sensors : AppRoute
+
+    @Serializable
+    data object Tools : AppRoute
+
+    @Serializable
+    data object System : AppRoute
+}
+
+private data class NavItem(
+    val route: AppRoute,
+    val labelRes: Int,
+    val selectedIcon: ImageVector,
+    val unselectedIcon: ImageVector,
+    val tag: String
+)
+
+class MainActivity : ComponentActivity() {
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.Transparent.toArgb()),
+            navigationBarStyle = SystemBarStyle.dark(Color.Transparent.toArgb())
+        )
+        setContent {
+            var isDarkTheme by rememberSaveable { mutableStateOf(true) }
+            val windowSizeClass = calculateWindowSizeClass(this)
+
+            LightMultitoolTheme(darkTheme = isDarkTheme) {
+                LightMultitoolApp(
+                    widthSizeClass = windowSizeClass.widthSizeClass,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = { isDarkTheme = !isDarkTheme }
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LightMultitoolApp(
+    widthSizeClass: WindowWidthSizeClass,
+    isDarkTheme: Boolean,
+    onToggleTheme: () -> Unit
+) {
+    val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    val lightViewModel: LightViewModel = viewModel()
+    val sensorsViewModel: SensorsViewModel = viewModel()
+    val toolsViewModel: ToolsViewModel = viewModel()
+    val systemViewModel: SystemViewModel = viewModel()
+
+    val items = remember {
+        listOf(
+            NavItem(
+                route = AppRoute.Light,
+                labelRes = R.string.nav_light,
+                selectedIcon = Icons.Filled.FlashlightOn,
+                unselectedIcon = Icons.Outlined.FlashlightOn,
+                tag = "nav_light"
+            ),
+            NavItem(
+                route = AppRoute.Sensors,
+                labelRes = R.string.nav_sensors,
+                selectedIcon = Icons.Filled.Explore,
+                unselectedIcon = Icons.Outlined.Explore,
+                tag = "nav_sensors"
+            ),
+            NavItem(
+                route = AppRoute.Tools,
+                labelRes = R.string.nav_tools,
+                selectedIcon = Icons.Filled.Build,
+                unselectedIcon = Icons.Outlined.Build,
+                tag = "nav_tools"
+            ),
+            NavItem(
+                route = AppRoute.System,
+                labelRes = R.string.nav_system,
+                selectedIcon = Icons.Filled.Memory,
+                unselectedIcon = Icons.Outlined.Memory,
+                tag = "nav_system"
+            )
+        )
+    }
+
+    val useNavRail = widthSizeClass != WindowWidthSizeClass.Compact
+
+    fun navigateTo(route: AppRoute) {
+        navController.navigate(route) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = {
+                    Text(
+                        text = stringResource(R.string.app_name),
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                },
+                actions = {
+                    IconButton(
+                        onClick = onToggleTheme,
+                        modifier = Modifier.testTag("theme_toggle_button")
+                    ) {
+                        Icon(
+                            imageVector = if (isDarkTheme) Icons.Filled.LightMode else Icons.Filled.DarkMode,
+                            contentDescription = stringResource(R.string.cd_toggle_theme)
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                )
+            )
+        },
+        bottomBar = {
+            if (!useNavRail) {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface
+                ) {
+                    items.forEach { item ->
+                        val selected = currentDestination?.hasRoute(item.route::class) == true
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = { navigateTo(item.route) },
+                            icon = {
+                                Icon(
+                                    imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
+                                    contentDescription = stringResource(item.labelRes)
+                                )
+                            },
+                            label = { Text(stringResource(item.labelRes)) },
+                            modifier = Modifier.testTag(item.tag)
+                        )
+                    }
+                }
+            }
+        },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+    ) { innerPadding ->
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            if (useNavRail) {
+                NavigationRail(
+                    containerColor = MaterialTheme.colorScheme.surface
+                ) {
+                    Spacer(Modifier.weight(1f))
+                    items.forEach { item ->
+                        val selected = currentDestination?.hasRoute(item.route::class) == true
+                        NavigationRailItem(
+                            selected = selected,
+                            onClick = { navigateTo(item.route) },
+                            icon = {
+                                Icon(
+                                    imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
+                                    contentDescription = stringResource(item.labelRes)
+                                )
+                            },
+                            label = { Text(stringResource(item.labelRes)) },
+                            modifier = Modifier.testTag(item.tag)
+                        )
+                    }
+                    Spacer(Modifier.weight(1f))
+                }
+            }
+
+            Box(modifier = Modifier.fillMaxSize()) {
+                NavHost(
+                    navController = navController,
+                    startDestination = AppRoute.Light
+                ) {
+                    composable<AppRoute.Light> {
+                        LightStudioScreen(viewModel = lightViewModel)
+                    }
+                    composable<AppRoute.Sensors> {
+                        SensorsScreen(viewModel = sensorsViewModel)
+                    }
+                    composable<AppRoute.Tools> {
+                        ToolsScreen(viewModel = toolsViewModel)
+                    }
+                    composable<AppRoute.System> {
+                        SystemScreen(
+                            viewModel = systemViewModel,
+                            onShowMessage = { msg ->
+                                scope.launch { snackbarHostState.showSnackbar(msg) }
+                            }
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
