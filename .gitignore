@@ -1,0 +1,11 @@
+*.iml
+.gradle/
+.kotlin/
+.build-outputs/
+/local.properties
+/.idea/
+/captures/
+/build/
+/app/build/
+/public/assets/aistudio/
+.DS_Store
