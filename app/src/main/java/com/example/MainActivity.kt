@@ -5,7 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import android.view.WindowManager
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -13,6 +13,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,18 +26,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.FlashlightOn
-import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.Handyman
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.SystemUpdate
-import androidx.compose.material.icons.outlined.Build
-import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.FlashlightOn
+import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.Handyman
 import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -52,6 +54,7 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -74,7 +77,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -83,16 +90,26 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.data.privileged.PrivilegeTier
+import com.example.data.security.SecurityHardeningManager
 import com.example.data.update.UpdateCheckResult
-import com.example.ui.light.LightStudioScreen
+import com.example.ui.command.AppMainTab
+import com.example.ui.command.CommandCenterScreen
+import com.example.ui.command.CommandViewModel
+import com.example.ui.command.DailySubTab
+import com.example.ui.command.LabSubTab
+import com.example.ui.daily.DailyFieldHubScreen
+import com.example.ui.daily.DailyFieldViewModel
+import com.example.ui.lab.SystemLabHubScreen
+import com.example.ui.lab.SystemLabViewModel
+import com.example.ui.light.LightMode
 import com.example.ui.light.LightViewModel
-import com.example.ui.sensors.SensorsScreen
+import com.example.ui.security.SecurityCenterScreen
 import com.example.ui.sensors.SensorsViewModel
-import com.example.ui.system.SystemScreen
 import com.example.ui.system.SystemViewModel
+import com.example.ui.theme.AppThemeMode
 import com.example.ui.theme.LightMultitoolTheme
 import com.example.ui.theme.LocalInstrumentColors
-import com.example.ui.tools.ToolsScreen
 import com.example.ui.tools.ToolsViewModel
 import com.example.ui.update.UpdateViewModel
 import kotlinx.coroutines.launch
@@ -101,16 +118,16 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed interface AppRoute {
     @Serializable
-    data object Light : AppRoute
+    data object Command : AppRoute
 
     @Serializable
-    data object Sensors : AppRoute
+    data object DailyField : AppRoute
 
     @Serializable
-    data object Tools : AppRoute
+    data object SystemLab : AppRoute
 
     @Serializable
-    data object System : AppRoute
+    data object Security : AppRoute
 }
 
 private data class NavItem(
@@ -121,7 +138,7 @@ private data class NavItem(
     val tag: String
 )
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -130,15 +147,118 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(Color.Transparent.toArgb())
         )
         setContent {
-            var isDarkTheme by rememberSaveable { mutableStateOf(true) }
             val windowSizeClass = calculateWindowSizeClass(this)
+            val commandViewModel: CommandViewModel = viewModel()
+            val commandState by commandViewModel.uiState.collectAsStateWithLifecycle()
 
-            LightMultitoolTheme(darkTheme = isDarkTheme) {
-                LightMultitoolApp(
-                    widthSizeClass = windowSizeClass.widthSizeClass,
-                    isDarkTheme = isDarkTheme,
-                    onToggleTheme = { isDarkTheme = !isDarkTheme }
+            LaunchedEffect(commandState.themeMode) {
+                val style = if (commandState.themeMode == AppThemeMode.ANODIZED_LIGHT) {
+                    SystemBarStyle.light(Color.Transparent.toArgb(), Color.Transparent.toArgb())
+                } else {
+                    SystemBarStyle.dark(Color.Transparent.toArgb())
+                }
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
+
+            LaunchedEffect(commandState.flagSecureEnabled) {
+                if (commandState.flagSecureEnabled) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                }
+            }
+
+            LightMultitoolTheme(themeMode = commandState.themeMode) {
+                if (commandState.isAppLocked) {
+                    BiometricLockGate(
+                        activity = this@MainActivity,
+                        onUnlocked = commandViewModel::unlockApp
+                    )
+                } else {
+                    LightMultitoolApp(
+                        widthSizeClass = windowSizeClass.widthSizeClass,
+                        commandViewModel = commandViewModel
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BiometricLockGate(
+    activity: FragmentActivity,
+    onUnlocked: () -> Unit
+) {
+    val securityManager = remember(activity) { SecurityHardeningManager(activity) }
+    val title = stringResource(R.string.lock_screen_title)
+    val subtitle = stringResource(R.string.lock_screen_subtitle)
+    var errorText by remember { mutableStateOf<String?>(null) }
+
+    fun triggerPrompt() {
+        errorText = null
+        securityManager.promptBiometric(
+            activity = activity,
+            title = title,
+            subtitle = subtitle,
+            onSuccess = onUnlocked,
+            onError = { err -> errorText = err }
+        )
+    }
+
+    LaunchedEffect(Unit) {
+        triggerPrompt()
+    }
+
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                modifier = Modifier.widthIn(max = 360.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Lock,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(48.dp)
                 )
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                errorText?.let { err ->
+                    Text(
+                        text = err,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        textAlign = TextAlign.Center
+                    )
+                }
+                Button(
+                    onClick = { triggerPrompt() },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("unlock_app_button")
+                ) {
+                    Text(stringResource(R.string.lock_screen_button))
+                }
             }
         }
     }
@@ -148,22 +268,31 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun LightMultitoolApp(
     widthSizeClass: WindowWidthSizeClass,
-    isDarkTheme: Boolean,
-    onToggleTheme: () -> Unit
+    commandViewModel: CommandViewModel
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     val lightViewModel: LightViewModel = viewModel()
     val sensorsViewModel: SensorsViewModel = viewModel()
     val toolsViewModel: ToolsViewModel = viewModel()
     val systemViewModel: SystemViewModel = viewModel()
+    val dailyFieldViewModel: DailyFieldViewModel = viewModel()
+    val systemLabViewModel: SystemLabViewModel = viewModel()
     val updateViewModel: UpdateViewModel = viewModel()
+
+    val commandState by commandViewModel.uiState.collectAsStateWithLifecycle()
+    val lightState by lightViewModel.uiState.collectAsStateWithLifecycle()
+    val systemState by systemViewModel.uiState.collectAsStateWithLifecycle()
+    val labState by systemLabViewModel.uiState.collectAsStateWithLifecycle()
     val updateState by updateViewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+
+    var selectedDailySubTab by rememberSaveable { mutableStateOf(DailySubTab.LIGHT) }
+    var selectedLabSubTab by rememberSaveable { mutableStateOf(LabSubTab.TELEMETRY) }
 
     val notifPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
@@ -172,6 +301,8 @@ private fun LightMultitoolApp(
     }
 
     LaunchedEffect(Unit) {
+        systemLabViewModel.attachPrivilegeManager(commandViewModel.privilegeManager)
+        systemViewModel.startMonitoring()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !updateState.hasNotificationPermission) {
             notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
@@ -180,32 +311,32 @@ private fun LightMultitoolApp(
     val items = remember {
         listOf(
             NavItem(
-                route = AppRoute.Light,
-                labelRes = R.string.nav_light,
-                selectedIcon = Icons.Filled.FlashlightOn,
-                unselectedIcon = Icons.Outlined.FlashlightOn,
-                tag = "nav_light"
+                route = AppRoute.Command,
+                labelRes = R.string.nav_command,
+                selectedIcon = Icons.Filled.Dashboard,
+                unselectedIcon = Icons.Outlined.Dashboard,
+                tag = "nav_command"
             ),
             NavItem(
-                route = AppRoute.Sensors,
-                labelRes = R.string.nav_sensors,
-                selectedIcon = Icons.Filled.Explore,
-                unselectedIcon = Icons.Outlined.Explore,
-                tag = "nav_sensors"
+                route = AppRoute.DailyField,
+                labelRes = R.string.nav_daily_field,
+                selectedIcon = Icons.Filled.Handyman,
+                unselectedIcon = Icons.Outlined.Handyman,
+                tag = "nav_daily_field"
             ),
             NavItem(
-                route = AppRoute.Tools,
-                labelRes = R.string.nav_tools,
-                selectedIcon = Icons.Filled.Build,
-                unselectedIcon = Icons.Outlined.Build,
-                tag = "nav_tools"
-            ),
-            NavItem(
-                route = AppRoute.System,
-                labelRes = R.string.nav_system,
+                route = AppRoute.SystemLab,
+                labelRes = R.string.nav_system_lab,
                 selectedIcon = Icons.Filled.Memory,
                 unselectedIcon = Icons.Outlined.Memory,
-                tag = "nav_system"
+                tag = "nav_system_lab"
+            ),
+            NavItem(
+                route = AppRoute.Security,
+                labelRes = R.string.nav_security,
+                selectedIcon = Icons.Filled.Security,
+                unselectedIcon = Icons.Outlined.Security,
+                tag = "nav_security"
             )
         )
     }
@@ -222,6 +353,9 @@ private fun LightMultitoolApp(
         }
     }
 
+    val snappyTitle = stringResource(R.string.cmd_preset_snappy_title)
+    val batteryTitle = stringResource(R.string.cmd_preset_battery_title)
+
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
@@ -229,16 +363,18 @@ private fun LightMultitoolApp(
                 title = {
                     Text(
                         text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.titleLarge
+                        style = MaterialTheme.typography.titleLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 },
                 actions = {
                     IconButton(
-                        onClick = onToggleTheme,
+                        onClick = commandViewModel::cycleThemeMode,
                         modifier = Modifier.testTag("theme_toggle_button")
                     ) {
                         Icon(
-                            imageVector = if (isDarkTheme) Icons.Filled.LightMode else Icons.Filled.DarkMode,
+                            imageVector = Icons.Filled.Palette,
                             contentDescription = stringResource(R.string.cd_toggle_theme)
                         )
                     }
@@ -264,7 +400,13 @@ private fun LightMultitoolApp(
                                     contentDescription = stringResource(item.labelRes)
                                 )
                             },
-                            label = { Text(stringResource(item.labelRes)) },
+                            label = {
+                                Text(
+                                    text = stringResource(item.labelRes),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
                             modifier = Modifier.testTag(item.tag)
                         )
                     }
@@ -294,7 +436,13 @@ private fun LightMultitoolApp(
                                     contentDescription = stringResource(item.labelRes)
                                 )
                             },
-                            label = { Text(stringResource(item.labelRes)) },
+                            label = {
+                                Text(
+                                    text = stringResource(item.labelRes),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
                             modifier = Modifier.testTag(item.tag)
                         )
                     }
@@ -323,21 +471,107 @@ private fun LightMultitoolApp(
                 Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     NavHost(
                         navController = navController,
-                        startDestination = AppRoute.Light
+                        startDestination = AppRoute.Command
                     ) {
-                        composable<AppRoute.Light> {
-                            LightStudioScreen(viewModel = lightViewModel)
+                        composable<AppRoute.Command> {
+                            CommandCenterScreen(
+                                state = commandState,
+                                allTools = commandViewModel.allTools,
+                                battery = systemState.battery,
+                                display = systemState.display,
+                                device = systemState.device,
+                                network = labState.network,
+                                isTorchActive = lightState.mode == LightMode.TORCH && lightState.isMasterActive,
+                                onSearchChange = commandViewModel::updateSearchQuery,
+                                onOpenTool = { tool ->
+                                    tool.dailySubTab?.let { selectedDailySubTab = it }
+                                    tool.labSubTab?.let { selectedLabSubTab = it }
+                                    when (tool.tab) {
+                                        AppMainTab.COMMAND -> navigateTo(AppRoute.Command)
+                                        AppMainTab.DAILY_FIELD -> navigateTo(AppRoute.DailyField)
+                                        AppMainTab.SYSTEM_LAB -> navigateTo(AppRoute.SystemLab)
+                                        AppMainTab.SECURITY -> navigateTo(AppRoute.Security)
+                                    }
+                                },
+                                onToggleTorch = {
+                                    if (lightState.mode != LightMode.TORCH) {
+                                        lightViewModel.selectMode(LightMode.TORCH)
+                                    }
+                                    lightViewModel.toggleMasterPower()
+                                },
+                                onOpenCleanLink = {
+                                    selectedDailySubTab = DailySubTab.PRIVACY_CRYPTO
+                                    navigateTo(AppRoute.DailyField)
+                                },
+                                onOpenOledTest = {
+                                    selectedLabSubTab = LabSubTab.HARDWARE_NET
+                                    navigateTo(AppRoute.SystemLab)
+                                },
+                                onApplySnappy = {
+                                    commandViewModel.applySnappyPreset { res ->
+                                        scope.launch { snackbarHostState.showSnackbar(res.output) }
+                                    }
+                                },
+                                onDryRunSnappy = {
+                                    commandViewModel.previewDryRun(
+                                        title = snappyTitle,
+                                        command = "settings put global window_animation_scale 0.75 && " +
+                                            "settings put global transition_animation_scale 0.75 && " +
+                                            "settings put global animator_duration_scale 0.75"
+                                    )
+                                },
+                                onApplyBattery = {
+                                    commandViewModel.applyBatteryPreset { res ->
+                                        scope.launch { snackbarHostState.showSnackbar(res.output) }
+                                    }
+                                },
+                                onDryRunBattery = {
+                                    commandViewModel.previewDryRun(
+                                        title = batteryTitle,
+                                        command = "settings put global low_power 1 || cmd power set-mode 1"
+                                    )
+                                },
+                                onSavePins = commandViewModel::setPinnedToolIds,
+                                onPrivilegePillClick = {
+                                    if (commandState.privilege.tier == PrivilegeTier.SHIZUKU_PERMISSION_REQUIRED) {
+                                        commandViewModel.requestShizukuPermission()
+                                    } else {
+                                        selectedLabSubTab = LabSubTab.SHIZUKU_ROOT
+                                        navigateTo(AppRoute.SystemLab)
+                                    }
+                                },
+                                onRunDryRunCommand = { cmd ->
+                                    commandViewModel.executeCustomShell(cmd) { res ->
+                                        scope.launch { snackbarHostState.showSnackbar(res.output) }
+                                    }
+                                },
+                                onDismissDryRun = commandViewModel::dismissDryRun
+                            )
                         }
-                        composable<AppRoute.Sensors> {
-                            SensorsScreen(viewModel = sensorsViewModel)
+
+                        composable<AppRoute.DailyField> {
+                            DailyFieldHubScreen(
+                                selectedSubTab = selectedDailySubTab,
+                                onSelectSubTab = { selectedDailySubTab = it },
+                                lightViewModel = lightViewModel,
+                                sensorsViewModel = sensorsViewModel,
+                                toolsViewModel = toolsViewModel,
+                                dailyFieldViewModel = dailyFieldViewModel,
+                                onShowMessage = { msg ->
+                                    scope.launch { snackbarHostState.showSnackbar(msg) }
+                                }
+                            )
                         }
-                        composable<AppRoute.Tools> {
-                            ToolsScreen(viewModel = toolsViewModel)
-                        }
-                        composable<AppRoute.System> {
-                            SystemScreen(
-                                viewModel = systemViewModel,
+
+                        composable<AppRoute.SystemLab> {
+                            SystemLabHubScreen(
+                                selectedSubTab = selectedLabSubTab,
+                                onSelectSubTab = { selectedLabSubTab = it },
+                                systemViewModel = systemViewModel,
+                                labViewModel = systemLabViewModel,
                                 updateState = updateState,
+                                privilegeState = commandState.privilege,
+                                demoMaskEnabled = commandState.demoMaskEnabled,
                                 onCheckUpdate = { updateViewModel.checkForUpdates(silentIfUnavailable = false) },
                                 onDownloadUpdate = { url ->
                                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
@@ -347,6 +581,27 @@ private fun LightMultitoolApp(
                                         notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                                     }
                                 },
+                                onRefreshPrivilege = commandViewModel::refreshPrivilege,
+                                onRequestShizuku = commandViewModel::requestShizukuPermission,
+                                onPowerAction = { action ->
+                                    commandViewModel.runPowerAction(action) { res ->
+                                        scope.launch { snackbarHostState.showSnackbar(res.output) }
+                                    }
+                                },
+                                onShowMessage = { msg ->
+                                    scope.launch { snackbarHostState.showSnackbar(msg) }
+                                }
+                            )
+                        }
+
+                        composable<AppRoute.Security> {
+                            SecurityCenterScreen(
+                                state = commandState,
+                                onSelectTheme = commandViewModel::setThemeMode,
+                                onToggleBiometricLock = commandViewModel::setBiometricLockEnabled,
+                                onLockNow = commandViewModel::lockNow,
+                                onToggleDemoMask = commandViewModel::setDemoMaskEnabled,
+                                onToggleFlagSecure = commandViewModel::setFlagSecureEnabled,
                                 onShowMessage = { msg ->
                                     scope.launch { snackbarHostState.showSnackbar(msg) }
                                 }

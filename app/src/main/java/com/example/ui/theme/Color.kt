@@ -2,6 +2,18 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+// OLED Stealth Dark Palette (Pure Black + Emerald Command)
+val StealthBackground = Color(0xFF000000)
+val StealthSurface = Color(0xFF0C100E)
+val StealthSurfaceVariant = Color(0xFF141B17)
+val StealthSurfaceContainerHigh = Color(0xFF1B241F)
+val StealthOutline = Color(0xFF28372F)
+val StealthOutlineVariant = Color(0xFF18221D)
+val EmeraldCommand = Color(0xFF00E676)
+val OnEmeraldCommand = Color(0xFF002410)
+val EmeraldContainer = Color(0xFF0A331E)
+val OnEmeraldContainer = Color(0xFFA8F7C6)
+
 // Obsidian Instrument Dark Palette
 val ObsidianBackground = Color(0xFF0B0D12)
 val ObsidianSurface = Color(0xFF121620)

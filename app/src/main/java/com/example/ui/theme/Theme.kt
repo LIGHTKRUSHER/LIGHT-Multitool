@@ -1,6 +1,5 @@
 package com.example.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -9,6 +8,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+
+enum class AppThemeMode {
+    OLED_STEALTH,
+    OBSIDIAN_INSTRUMENT,
+    ANODIZED_LIGHT
+}
 
 @Immutable
 data class InstrumentColors(
@@ -28,10 +33,34 @@ val LocalInstrumentColors = staticCompositionLocalOf {
         opticCyan = OpticCyan,
         emeraldLock = EmeraldLock,
         crimsonAlert = CrimsonAlert,
-        gridLine = ObsidianOutlineVariant,
-        dialTrack = ObsidianSurfaceContainerHigh
+        gridLine = StealthOutlineVariant,
+        dialTrack = StealthSurfaceContainerHigh
     )
 }
+
+private val OledStealthColorScheme = darkColorScheme(
+    primary = EmeraldCommand,
+    onPrimary = OnEmeraldCommand,
+    primaryContainer = EmeraldContainer,
+    onPrimaryContainer = OnEmeraldContainer,
+    secondary = OpticCyan,
+    onSecondary = OnOpticCyan,
+    secondaryContainer = OpticCyanContainer,
+    onSecondaryContainer = OnOpticCyanContainer,
+    tertiary = PhotonAmber,
+    onTertiary = OnPhotonAmber,
+    error = CrimsonAlert,
+    onError = Color(0xFF310004),
+    background = StealthBackground,
+    onBackground = TextPrimaryDark,
+    surface = StealthSurface,
+    onSurface = TextPrimaryDark,
+    surfaceVariant = StealthSurfaceVariant,
+    onSurfaceVariant = TextSecondaryDark,
+    surfaceContainerHigh = StealthSurfaceContainerHigh,
+    outline = StealthOutline,
+    outlineVariant = StealthOutlineVariant
+)
 
 private val DarkColorScheme = darkColorScheme(
     primary = PhotonAmber,
@@ -83,14 +112,25 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun LightMultitoolTheme(
-    darkTheme: Boolean = true,
-    followSystemTheme: Boolean = false,
+    themeMode: AppThemeMode = AppThemeMode.OLED_STEALTH,
     content: @Composable () -> Unit
 ) {
-    val useDark = if (followSystemTheme) isSystemInDarkTheme() else darkTheme
-    val colorScheme = if (useDark) DarkColorScheme else LightColorScheme
-    val instrumentColors = if (useDark) {
-        InstrumentColors(
+    val colorScheme = when (themeMode) {
+        AppThemeMode.OLED_STEALTH -> OledStealthColorScheme
+        AppThemeMode.OBSIDIAN_INSTRUMENT -> DarkColorScheme
+        AppThemeMode.ANODIZED_LIGHT -> LightColorScheme
+    }
+    val instrumentColors = when (themeMode) {
+        AppThemeMode.OLED_STEALTH -> InstrumentColors(
+            photonAmber = PhotonAmber,
+            photonAmberGlow = PhotonAmberBright,
+            opticCyan = OpticCyan,
+            emeraldLock = EmeraldCommand,
+            crimsonAlert = CrimsonAlert,
+            gridLine = StealthOutlineVariant,
+            dialTrack = StealthSurfaceContainerHigh
+        )
+        AppThemeMode.OBSIDIAN_INSTRUMENT -> InstrumentColors(
             photonAmber = PhotonAmber,
             photonAmberGlow = PhotonAmberBright,
             opticCyan = OpticCyan,
@@ -99,8 +139,7 @@ fun LightMultitoolTheme(
             gridLine = ObsidianOutlineVariant,
             dialTrack = ObsidianSurfaceContainerHigh
         )
-    } else {
-        InstrumentColors(
+        AppThemeMode.ANODIZED_LIGHT -> InstrumentColors(
             photonAmber = AmberDarkAccent,
             photonAmberGlow = PhotonAmber,
             opticCyan = CyanDarkAccent,
