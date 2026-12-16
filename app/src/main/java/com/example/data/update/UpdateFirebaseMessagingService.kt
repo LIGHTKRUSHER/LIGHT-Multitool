@@ -19,8 +19,14 @@ class UpdateFirebaseMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
         val data = message.data
-        val version = data["version"]
+        val version = data["version"]?.trim()?.removePrefix("v")?.removePrefix("V")
         val releaseUrl = data["release_url"]
+
+        if (!version.isNullOrBlank() &&
+            !AppUpdateChecker.isNewerVersion(version, com.example.BuildConfig.VERSION_NAME)
+        ) {
+            return
+        }
 
         val title = message.notification?.title
             ?: data["title"]

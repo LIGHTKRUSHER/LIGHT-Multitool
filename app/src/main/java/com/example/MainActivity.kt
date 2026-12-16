@@ -27,6 +27,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Handyman
@@ -39,6 +41,7 @@ import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Handyman
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Security
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -612,6 +615,20 @@ private fun LightMultitoolApp(
             }
         }
     }
+
+    val popupUpdate = updateState.availableUpdate
+    if (popupUpdate != null && !updateState.dialogDismissed) {
+        UpdateAvailableDialog(
+            update = popupUpdate,
+            installedVersion = updateState.installedVersion,
+            onDownload = {
+                val targetUrl = popupUpdate.apkDownloadUrl ?: popupUpdate.releaseUrl
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl)))
+                updateViewModel.dismissDialog()
+            },
+            onDismiss = updateViewModel::dismissDialog
+        )
+    }
 }
 
 @Composable
@@ -674,4 +691,63 @@ private fun UpdateAvailableBanner(
             }
         }
     }
+}
+
+@Composable
+private fun UpdateAvailableDialog(
+    update: UpdateCheckResult.UpdateAvailable,
+    installedVersion: String,
+    onDownload: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val instrument = LocalInstrumentColors.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = {
+            Icon(
+                imageVector = Icons.Filled.SystemUpdate,
+                contentDescription = null,
+                tint = instrument.photonAmber,
+                modifier = Modifier.size(32.dp)
+            )
+        },
+        title = {
+            Text(
+                text = stringResource(R.string.update_banner_title, update.latestVersion),
+                style = MaterialTheme.typography.titleLarge
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.update_banner_current, installedVersion),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = update.releaseNotes.ifBlank {
+                        stringResource(R.string.update_notif_body)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onDownload,
+                modifier = Modifier.testTag("dialog_download_update_button")
+            ) {
+                Text(stringResource(R.string.update_action_download))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.update_action_dismiss))
+            }
+        }
+    )
 }

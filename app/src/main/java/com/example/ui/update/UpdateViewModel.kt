@@ -22,6 +22,7 @@ data class UpdateUiState(
     val hasNotificationPermission: Boolean = true,
     val availableUpdate: UpdateCheckResult.UpdateAvailable? = null,
     val bannerDismissed: Boolean = false,
+    val dialogDismissed: Boolean = false,
     val statusMessage: String? = null
 )
 
@@ -43,11 +44,16 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
 
     fun refreshNotificationPermission() {
         val app = getApplication<Application>()
+        val granted = UpdateNotificationHelper.hasNotificationPermission(app)
         _uiState.update {
             it.copy(
-                hasNotificationPermission = UpdateNotificationHelper.hasNotificationPermission(app),
+                hasNotificationPermission = granted,
                 fcmConnected = UpdateFirebaseMessagingService.subscribeToUpdateTopicIfReady(app)
             )
+        }
+        val available = _uiState.value.availableUpdate
+        if (granted && available != null && notifiedVersion != available.latestVersion) {
+            dispatchTrayNotification(app, available)
         }
     }
 
@@ -63,19 +69,14 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
                             isChecking = false,
                             availableUpdate = result,
                             bannerDismissed = false,
+                            dialogDismissed = false,
                             statusMessage = app.getString(R.string.update_banner_title, result.latestVersion)
                         )
                     }
-                    if (notifiedVersion != result.latestVersion) {
-                        notifiedVersion = result.latestVersion
-                        UpdateNotificationHelper.showUpdateNotification(
-                            context = app,
-                            title = app.getString(R.string.update_notif_title, result.latestVersion),
-                            body = result.releaseNotes.ifBlank {
-                                app.getString(R.string.update_notif_body)
-                            },
-                            releaseUrl = result.apkDownloadUrl ?: result.releaseUrl
-                        )
+                    if (notifiedVersion != result.latestVersion &&
+                        UpdateNotificationHelper.hasNotificationPermission(app)
+                    ) {
+                        dispatchTrayNotification(app, result)
                     }
                 }
 
@@ -103,7 +104,26 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    private fun dispatchTrayNotification(
+        app: Application,
+        update: UpdateCheckResult.UpdateAvailable
+    ) {
+        notifiedVersion = update.latestVersion
+        UpdateNotificationHelper.showUpdateNotification(
+            context = app,
+            title = app.getString(R.string.update_notif_title, update.latestVersion),
+            body = update.releaseNotes.ifBlank {
+                app.getString(R.string.update_notif_body)
+            },
+            releaseUrl = update.apkDownloadUrl ?: update.releaseUrl
+        )
+    }
+
     fun dismissBanner() {
         _uiState.update { it.copy(bannerDismissed = true) }
+    }
+
+    fun dismissDialog() {
+        _uiState.update { it.copy(dialogDismissed = true) }
     }
 }
