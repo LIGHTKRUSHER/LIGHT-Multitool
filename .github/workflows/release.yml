@@ -29,8 +29,8 @@ jobs:
           find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           REF_NAME="${GITHUB_REF_NAME:-main}"
-          if ! git clone --depth=1 --branch "$REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .; then
-            git clone --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          if ! git clone --depth=10 --branch "$REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .; then
+            git clone --depth=10 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
           fi
 
       - name: Set up JDK 21
@@ -98,10 +98,29 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Prepare Release APK artifact
+      - name: Sign (v1/v2/v3) and prepare Release APK
         run: |
           mkdir -p release-artifacts
-          cp app/build/outputs/apk/debug/app-debug.apk "release-artifacts/LIGHT-Multitool-v${{ steps.version.outputs.version }}.apk"
+          APK_OUT="release-artifacts/LIGHT-Multitool-v${{ steps.version.outputs.version }}.apk"
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS_DIR=$(ls -d "$SDK_DIR"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$BUILD_TOOLS_DIR" ] && [ -x "$BUILD_TOOLS_DIR/apksigner" ] && [ -x "$BUILD_TOOLS_DIR/zipalign" ]; then
+            "$BUILD_TOOLS_DIR/zipalign" -f -p 4 app/build/outputs/apk/debug/app-debug.apk release-artifacts/aligned.apk
+            "$BUILD_TOOLS_DIR/apksigner" sign \
+              --ks debug.keystore \
+              --ks-key-alias androiddebugkey \
+              --ks-pass pass:android \
+              --key-pass pass:android \
+              --v1-signing-enabled true \
+              --v2-signing-enabled true \
+              --v3-signing-enabled true \
+              --out "$APK_OUT" \
+              release-artifacts/aligned.apk
+            rm -f release-artifacts/aligned.apk release-artifacts/*.idsig
+            "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$APK_OUT"
+          else
+            cp app/build/outputs/apk/debug/app-debug.apk "$APK_OUT"
+          fi
 
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
@@ -109,13 +128,43 @@ jobs:
           name: LIGHT-Multitool-v${{ steps.version.outputs.version }}
           path: release-artifacts/*.apk
 
+      - name: Generate release notes
+        if: steps.version.outputs.should_release == 'true'
+        run: |
+          APK_FILE="release-artifacts/LIGHT-Multitool-v${{ steps.version.outputs.version }}.apk"
+          APK_SHA256=$(sha256sum "$APK_FILE" | awk '{print $1}')
+          CHANGES=$(git log -n 5 --no-merges --pretty=format:"- %s" || true)
+          cat > release-notes.md <<EOF
+          ## LIGHT Multitool ${{ steps.version.outputs.tag }}
+
+          Hardware & optical multitool for Android with real-time light controls, calibrated sensor instruments, field utilities, and system telemetry.
+
+          ### Highlights
+          - **Light Studio**: Precision torch brightness slider, high-speed strobe, SOS beacon, Morse code transmitter, and calibrated screen fill light.
+          - **Precision Sensors**: Live Lux meter, 3-axis Spirit Level with zero calibration, and Compass with target bearing lock.
+          - **Field Utilities**: DPI-calibrated Screen Ruler (\`mm\` / \`in\`), real-time Tone Generator (20 Hz – 18 kHz), and 6-category Unit Converter.
+          - **System & Updates**: Live battery, thermal, RAM, storage, display HDR/refresh info, diagnostic export, and automatic update alerts.
+
+          ### Recent Changes
+          ${CHANGES}
+
+          ### APK Verification
+          - **Package**: \`com.lightkrusher.vanguard\`
+          - **Version**: \`${{ steps.version.outputs.tag }}\`
+          - **Signature**: APK Signature Scheme v1 + v2 + v3
+          - **SHA-256**: \`${APK_SHA256}\`
+          EOF
+
       - name: Create GitHub Release
         if: steps.version.outputs.should_release == 'true'
         uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_RELEASE_TOKEN || github.token }}
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: LIGHT Multitool ${{ steps.version.outputs.tag }}
-          generate_release_notes: true
+          body_path: release-notes.md
+          generate_release_notes: false
           files: release-artifacts/*.apk
 
       - name: Send FCM Update Notification (topic app_updates)
