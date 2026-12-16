@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIGHT Multitool</string>
+
+    <!-- Common -->
+    <string name="apply">Ilapat</string>
+    <string name="reset">I-reset</string>
+    <string name="run">Patakbuhin</string>
+    <string name="copy">Kopyahin</string>
+    <string name="delete">Tanggalin</string>
+    <string name="add">Magdagdag</string>
+    <string name="save">I-save</string>
+    <string name="refresh">I-refresh</string>
+    <string name="start">Simulan</string>
+    <string name="stop">Itigil</string>
+    <string name="pause">I-pause</string>
+    <string name="resume">Ituloy</string>
+    <string name="clear">Linisin</string>
+    <string name="confirm">Kumpirmahin</string>
+    <string name="cancel">Kanselahin</string>
+    <string name="close">Isara</string>
+    <string name="enabled">Naka-enable</string>
+    <string name="disabled">Naka-disable</string>
+    <string name="unknown">Hindi alam</string>
+    <string name="open_settings">Buksan ang settings</string>
+    <string name="on">Bukas</string>
+    <string name="off">Sarado</string>
+    <string name="auto">Auto</string>
+    <string name="result">Resulta</string>
+    <string name="copied">Nakopya</string>
+    <string name="saved">Nai-save</string>
+    <string name="search">Maghanap</string>
+    <string name="export">I-export</string>
+    <string name="open">Buksan</string>
+    <string name="read">Basahin</string>
+    <string name="yes">Oo</string>
+    <string name="no">Hindi</string>
+    <string name="none">Wala</string>
+    <string name="remove">Alisin</string>
+    <string name="ok">OK</string>
+    <string name="failed">Nabigo</string>
+    <string name="loading">Naglo-load…</string>
+    <string name="hint_package">com.example.app</string>
+    <string name="label_package">Package</string>
+    <string name="hint_digits">0</string>
+    <string name="hint_optional">Opsyonal</string>
+
+    <!-- Tabs -->
+    <string name="tab_command">Utos</string>
+    <string name="tab_system">Sistema</string>
+    <string name="tab_daily">Araw-araw</string>
+    <string name="tab_security">Seguridad</string>
+
+    <!-- Command Center -->
+    <string name="cc_telemetry">Telemetry ng device</string>
+    <string name="cc_device">Device</string>
+    <string name="cc_soc">SoC</string>
+    <string name="cc_battery">Baterya</string>
+    <string name="cc_charging">Nagcha-charge</string>
+    <string name="cc_temp">Temperatura</string>
+    <string name="cc_refresh">Refresh rate</string>
+    <string name="cc_access">Access</string>
+    <string name="cc_root">Root</string>
+    <string name="cc_adb">ADB</string>
+    <string name="cc_alerts">Matalinong alerto</string>
+    <string name="cc_alert_battery">Lampas 80% ang baterya at nagcha-charge. Tanggalin ang charger.</string>
+    <string name="cc_alert_temp">Mainit ang device. Palamigin muna.</string>
+    <string name="cc_alert_none">Walang alerto.</string>
+    <string name="cc_quick">Mabilis na aksyon</string>
+    <string name="cc_anim_075">Animation 0.75x</string>
+    <string name="cc_debloat">Alisin ang bloatware</string>
+    <string name="cc_clear_cache">I-clear ang cache</string>
+    <string name="cc_reboot">I-reboot</string>
+    <string name="cc_reboot_title">Mga opsyon sa reboot</string>
+    <string name="cc_reboot_normal">Normal</string>
+    <string name="cc_reboot_recovery">Recovery</string>
+    <string name="cc_reboot_bootloader">Bootloader</string>
+    <string name="cc_reboot_fastboot">Fastboot</string>
+    <string name="cc_reboot_safe">Safe mode</string>
+    <string name="cc_reboot_systemui">I-restart ang SystemUI</string>
+    <string name="cc_profiles">One-touch na profile</string>
+    <string name="cc_profiles_hint">I-tap para makita ang mga command, pagkatapos ilapat.</string>
+    <string name="profile_stock">Mabilis na stock tuning</string>
+    <string name="profile_battery">Max na tipid sa baterya</string>
+    <string name="cc_preview">Dry-run preview</string>
+    <string name="cc_dock">Edge dock at paborito</string>
+    <string name="cc_dock_hint">Pumili ng hanggang 4 na module.</string>
+    <string name="cc_dock_presets">Mga preset ng dock</string>
+    <string name="cc_dock_full">Puno na ang dock. Mag-alis muna ng isang module.</string>
+    <string name="preset_daily">Araw-araw na user</string>
+    <string name="preset_advanced">Advanced na user na walang root</string>
+    <string name="preset_root">Root at kernel engineer</string>
+    <string name="preset_privacy">Privacy at diagnostics</string>
+    <string name="module_anim">Bilis ng UI</string>
+    <string name="module_debloat">Alisin ang bloatware</string>
+    <string name="module_battery">Baterya at Doze</string>
+    <string name="module_privacy">Privacy at DNS</string>
+    <string name="module_logcat">Logcat</string>
+    <string name="module_flags">Nakatagong flag</string>
+    <string name="module_hardware">Hardware</string>
+    <string name="module_root">Root at kernel</string>
+
+    <!-- System tabs -->
+    <string name="sys_workbench">Workbench</string>
+    <string name="sys_hardware">Hardware</string>
+    <string name="sys_root">Root at kernel</string>
+    <string name="deck_ui">UI, display at bilis</string>
+    <string name="deck_packages">Package at bloatware</string>
+    <string name="deck_battery">Baterya, Doze at AppOps</string>
+    <string name="deck_privacy">Privacy, DNS at permiso</string>
+    <string name="deck_diag">Diagnostics, logcat at macro</string>
+    <string name="deck_flags">Nakatagong flag at menu</string>
+
+    <!-- Deck 1 -->
+    <string name="d1_scales">Animation scale</string>
+    <string name="d1_window">Window</string>
+    <string name="d1_transition">Transition</string>
+    <string name="d1_animator">Animator</string>
+    <string name="d1_refresh">Refresh rate (Hz)</string>
+    <string name="d1_min_hz">Min Hz</string>
+    <string name="d1_max_hz">Max Hz</string>
+    <string name="d1_density">Density (DPI)</string>
+    <string name="d1_resolution">Resolution (WxH)</string>
+    <string name="d1_apply_rollback">Ilapat na may 15s rollback</string>
+    <string name="d1_rollback_hint">Mababalik ang pagbabago pagkatapos ng 15 segundo kung hindi kukumpirmahin.</string>
+    <string name="d1_status_icons">Itim na icon sa status bar</string>
+    <string name="d1_force_dark">Pilit na dark mode</string>
+    <string name="d1_write_settings">Payagan ang Write Settings</string>
+
+    <!-- Deck 2 -->
+    <string name="d2_search">Hanapin ang app</string>
+    <string name="d2_installed">Mga naka-install na app</string>
+    <string name="d2_actions">Aksyon sa package</string>
+    <string name="d2_disable">I-disable</string>
+    <string name="d2_uninstall">I-uninstall para sa user 0</string>
+    <string name="d2_enable">I-enable</string>
+    <string name="d2_suspend">I-suspend</string>
+    <string name="d2_unsuspend">Ituloy</string>
+    <string name="d2_compile">I-compile ang speed profile</string>
+    <string name="d2_extract">I-extract ang APK</string>
+    <string name="d2_clear_cache">I-clear ang cache (root)</string>
+    <string name="d2_presets">Mga OEM bloatware preset</string>
+    <string name="d2_disable_safe">I-disable lahat ng SAFE package</string>
+    <string name="d2_no_bloat">Walang bloatware list para sa preset na ito.</string>
+    <string name="d2_selected">Napili</string>
+    <string name="d2_confirm_risky">May babala sa panganib ang package na ito. Ituloy?</string>
+    <string name="risk_safe">SAFE</string>
+    <string name="risk_warn">BABALA</string>
+    <string name="risk_critical">KRITIKAL</string>
+
+    <!-- Deck 3 -->
+    <string name="d3_doze">Doze</string>
+    <string name="d3_force_idle">Pilitin ang idle</string>
+    <string name="d3_unforce">Kanselahin ang pilit na idle</string>
+    <string name="d3_appops">Wake lock AppOps</string>
+    <string name="d3_ignore">Huwag pansinin</string>
+    <string name="d3_allow">Payagan</string>
+    <string name="d3_bucket">Standby bucket</string>
+    <string name="d3_bucket_active">Aktibo</string>
+    <string name="d3_bucket_working">Working set</string>
+    <string name="d3_bucket_frequent">Madalas</string>
+    <string name="d3_bucket_rare">Bihira</string>
+    <string name="d3_bucket_restricted">Limitado</string>
+    <string name="d3_game">Game mode</string>
+    <string name="d3_game_perf">Performance</string>
+    <string name="d3_game_battery">Baterya</string>
+    <string name="d3_game_standard">Standard</string>
+    <string name="d3_cached">Max cached processes</string>
+
+    <!-- Deck 4 -->
+    <string name="d4_dns">Private DNS (DoT)</string>
+    <string name="d4_dns_custom">Custom hostname</string>
+    <string name="d4_scan">Background scan</string>
+    <string name="d4_disable_wifi_scan">I-disable ang Wi-Fi scan</string>
+    <string name="d4_disable_ble_scan">I-disable ang BLE scan</string>
+    <string name="d4_grant">Bigyan ng runtime permission</string>
+    <string name="d4_restricted">Restricted settings</string>
+    <string name="d4_open_app_info">Buksan ang app info</string>
+
+    <!-- Deck 5 -->
+    <string name="d5_logcat">Logcat</string>
+    <string name="d5_filter">Filter</string>
+    <string name="d5_view">I-load ang logs</string>
+    <string name="d5_export">I-export ang logs</string>
+    <string name="d5_dumpsys">Dumpsys parser</string>
+    <string name="d5_battery_info">Baterya</string>
+    <string name="d5_thermal_info">Thermal</string>
+    <string name="d5_memory_info">Memory</string>
+    <string name="d5_macro">Shell macro (.amtprofile)</string>
+    <string name="d5_run_macro">Patakbuhin ang macro</string>
+    <string name="d5_save_macro">I-save ang macro</string>
+
+    <!-- Deck 6 -->
+    <string name="d6_freeform">Freeform windows</string>
+    <string name="d6_desktop">Desktop mode</string>
+    <string name="d6_predictive">Predictive back</string>
+    <string name="d6_tuner">SystemUI tuner</string>
+    <string name="d6_radio">Radio info</string>
+    <string name="d6_gms">GMS DeviceConfig</string>
+    <string name="d6_dial_code">Nakopya ang dial code</string>
+
+    <!-- Hardware -->
+    <string name="hw_cpu">CPU at SoC</string>
+    <string name="hw_display">Display at panel</string>
+    <string name="hw_uniformity">OLED uniformity test</string>
+    <string name="hw_sensors">Mga sensor</string>
+    <string name="hw_network">Network at cellular</string>
+    <string name="hw_ping">Ping test</string>
+    <string name="hw_perm_audit">App permission auditor</string>
+    <string name="hw_reference">Offline field reference</string>
+    <string name="hw_pinout">Pinout</string>
+    <string name="hw_wire">12V wire gauge</string>
+    <string name="hw_obd">OBD-II codes</string>
+    <string name="hw_cores">Cores</string>
+    <string name="hw_memory">Memory</string>
+    <string name="hw_hdr">HDR</string>
+    <string name="hw_wide_color">Wide color gamut</string>
+    <string name="hw_operator">Operator</string>
+    <string name="hw_transport">Transport</string>
+    <string name="hw_modes">Display modes</string>
+
+    <!-- Root -->
+    <string name="root_status">Root status</string>
+    <string name="root_available">Available ang root</string>
+    <string name="root_missing">Hindi available ang root</string>
+    <string name="root_note">Kailangan ng Magisk, KernelSU o APatch ang root commands.</string>
+    <string name="root_governor">CPU governor</string>
+    <string name="root_min_freq">Min frequency (kHz)</string>
+    <string name="root_max_freq">Max frequency (kHz)</string>
+    <string name="root_uclamp">uclamp max</string>
+    <string name="root_gpu">GPU devfreq</string>
+    <string name="root_io">I/O scheduler</string>
+    <string name="root_swappiness">Swappiness (VM/ZRAM)</string>
+    <string name="root_kcal">KCAL RGB</string>
+    <string name="root_wakelocks">Wake locks</string>
+    <string name="root_modules">Kernel modules</string>
+    <string name="root_boot">Boot persistence (BYOF)</string>
+    <string name="root_install_boot">I-install ang boot script</string>
+    <string name="root_remove_boot">Alisin ang boot script</string>
+    <string name="root_path">Path</string>
+    <string name="root_value">Value</string>
+
+    <!-- Daily -->
+    <string name="daily_media">Media at link</string>
+    <string name="daily_crypto">Crypto at vault</string>
+    <string name="daily_ledger">Ledger at capture</string>
+    <string name="daily_pocket">Pocket tools</string>
+
+    <string name="media_cleaner">Media cleaner: EXIF at GPS</string>
+    <string name="media_pick">Pumili ng larawan</string>
+    <string name="media_strip">Alisin ang metadata at i-save</string>
+    <string name="media_no_exif">Walang EXIF data.</string>
+    <string name="media_meta">Metadata</string>
+
+    <string name="link_cleaner">CleanLink at QR</string>
+    <string name="link_url">URL</string>
+    <string name="link_clean">Linisin ang URL</string>
+    <string name="link_removed">Mga tinanggal na tracker</string>
+    <string name="link_make_qr">Gumawa ng QR</string>
+    <string name="link_save_qr">I-save ang QR</string>
+
+    <string name="totp_title">Offline TOTP (RFC 6238)</string>
+    <string name="totp_add">Magdagdag ng account</string>
+    <string name="totp_label">Label</string>
+    <string name="totp_secret">Secret o otpauth:// URI</string>
+
+    <string name="aes_title">AES-256-GCM vault</string>
+    <string name="aes_text">Text</string>
+    <string name="aes_pass">Passphrase</string>
+    <string name="aes_encrypt">I-encrypt</string>
+    <string name="aes_decrypt">I-decrypt</string>
+    <string name="aes_file">File</string>
+    <string name="aes_pick_file">Pumili ng file</string>
+    <string name="aes_file_out">Output</string>
+
+    <string name="scan_title">Document scanner (PDF)</string>
+    <string name="scan_pick">Pumili ng larawan</string>
+    <string name="scan_enhance">Pagandahin at i-save ang PDF</string>
+    <string name="scan_saved">Mga naka-save na PDF</string>
+    <string name="scan_page">Pahina</string>
+
+    <string name="ledger_title">Offline ledger</string>
+    <string name="ledger_expense">Gastos</string>
+    <string name="ledger_income">Kita</string>
+    <string name="ledger_mileage">Mileage (km)</string>
+    <string name="ledger_amount">Halaga</string>
+    <string name="ledger_note">Tala</string>
+    <string name="ledger_total">Kabuuan</string>
+    <string name="ledger_add">Magdagdag ng entry</string>
+    <string name="ledger_income_total">Kabuuang kita</string>
+    <string name="ledger_mileage_total">Kabuuang distansya</string>
+
+    <string name="capture_title">Catcher ng alerto at clip</string>
+    <string name="capture_notif">Kasaysayan ng notification</string>
+    <string name="capture_clip">Kasaysayan ng clipboard</string>
+    <string name="capture_enable">I-enable ang notification access</string>
+    <string name="capture_empty">Wala pang nahuli.</string>
+
+    <string name="focus_title">Focus session</string>
+    <string name="focus_toggle">Simulan o itigil</string>
+    <string name="focus_elapsed">Lumipas</string>
+
+    <string name="pocket_interval">Interval at bench</string>
+    <string name="pocket_work">Trabaho (s)</string>
+    <string name="pocket_rest">Pahinga (s)</string>
+    <string name="pocket_rounds">Round</string>
+    <string name="pocket_fasting">Fasting timer</string>
+    <string name="pocket_stopwatch">Stopwatch</string>
+    <string name="pocket_lap">Lap</string>
+    <string name="pocket_compass">Compass</string>
+    <string name="pocket_level">Bubble level</string>
+    <string name="pocket_db">Sound meter (dB)</string>
+    <string name="pocket_convert">Unit converter</string>
+    <string name="pocket_flash">Flashlight at ilaw</string>
+    <string name="pocket_torch">Flashlight</string>
+    <string name="pocket_screen_white">Puting ilaw</string>
+    <string name="pocket_screen_red">Pulang ilaw</string>
+    <string name="pocket_sos">SOS strobe</string>
+    <string name="pocket_azimuth">Azimuth</string>
+    <string name="pocket_value">Halaga</string>
+    <string name="pocket_round">Round</string>
+    <string name="pocket_session">Session</string>
+    <string name="cat_length">Haba</string>
+    <string name="cat_weight">Timbang</string>
+    <string name="cat_temp">Temperatura</string>
+    <string name="cat_volume">Volume</string>
+    <string name="cat_speed">Bilis</string>
+
+    <!-- Security -->
+    <string name="sec_theme">Chameleon theme</string>
+    <string name="theme_oled">OLED Stealth (purong itim)</string>
+    <string name="theme_material">Material You (dynamic)</string>
+    <string name="theme_mono">Graphene monochrome</string>
+    <string name="sec_lock">App lock</string>
+    <string name="sec_pin">PIN</string>
+    <string name="sec_pin_confirm">Kumpirmahin ang PIN</string>
+    <string name="sec_set_pin">Itakda ang PIN</string>
+    <string name="sec_clear_pin">Alisin ang PIN</string>
+    <string name="sec_lock_on">Naka-enable ang lock</string>
+    <string name="sec_lock_off">Naka-disable ang lock</string>
+    <string name="sec_duress">Duress PIN (nagbubura ng data)</string>
+    <string name="sec_set_duress">Itakda ang duress PIN</string>
+    <string name="sec_biometric">I-unlock gamit ang biometrics</string>
+    <string name="sec_biometric_unavailable">Hindi available ang biometrics</string>
+    <string name="sec_timeout">Lock timeout</string>
+    <string name="sec_timeout_0">Agad</string>
+    <string name="sec_timeout_1">1 minuto</string>
+    <string name="sec_timeout_2">5 minuto</string>
+    <string name="sec_unlock">I-unlock</string>
+    <string name="sec_wrong_pin">Mali ang PIN</string>
+    <string name="sec_pin_mismatch">Hindi tugma ang PIN</string>
+    <string name="sec_fill_pin">Maglagay ng PIN na may 4 o higit pang digit</string>
+    <string name="sec_biometric_unlock">Gamitin ang biometrics</string>
+    <string name="sec_biometric_title">I-unlock ang LIGHT Multitool</string>
+    <string name="sec_use_pin">Gamitin ang PIN</string>
+    <string name="sec_display">Display at privacy</string>
+    <string name="sec_compact">Compact density (engineer)</string>
+    <string name="sec_demo">Demo mode (itago ang identifiers)</string>
+    <string name="sec_secure_lock">Secure lock screen (walang screenshot)</string>
+    <string name="sec_usb">USB intrusion alert</string>
+    <string name="sec_usb_connected">May naka-connect na USB device</string>
+    <string name="sec_usb_none">Walang USB device</string>
+    <string name="sec_usb_alert">May USB device na sumaksak habang aktibo ang session</string>
+    <string name="sec_signature">SHA-256 ng APK signing certificate</string>
+    <string name="sec_panic">Panic wipe</string>
+    <string name="sec_panic_desc">Binubura ang lahat ng app data, database at pribadong file.</string>
+    <string name="sec_panic_confirm">Burahin ang lahat ng data?</string>
+    <string name="sec_wiped">Nabura ang lahat ng data</string>
+</resources>

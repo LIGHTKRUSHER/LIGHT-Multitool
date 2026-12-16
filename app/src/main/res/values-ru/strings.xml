@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIGHT Multitool</string>
+
+    <!-- Common -->
+    <string name="apply">Применить</string>
+    <string name="reset">Сбросить</string>
+    <string name="run">Запустить</string>
+    <string name="copy">Копировать</string>
+    <string name="delete">Удалить</string>
+    <string name="add">Добавить</string>
+    <string name="save">Сохранить</string>
+    <string name="refresh">Обновить</string>
+    <string name="start">Старт</string>
+    <string name="stop">Стоп</string>
+    <string name="pause">Пауза</string>
+    <string name="resume">Продолжить</string>
+    <string name="clear">Очистить</string>
+    <string name="confirm">Подтвердить</string>
+    <string name="cancel">Отмена</string>
+    <string name="close">Закрыть</string>
+    <string name="enabled">Включено</string>
+    <string name="disabled">Отключено</string>
+    <string name="unknown">Неизвестно</string>
+    <string name="open_settings">Открыть настройки</string>
+    <string name="on">Вкл</string>
+    <string name="off">Выкл</string>
+    <string name="auto">Авто</string>
+    <string name="result">Результат</string>
+    <string name="copied">Скопировано</string>
+    <string name="saved">Сохранено</string>
+    <string name="search">Поиск</string>
+    <string name="export">Экспорт</string>
+    <string name="open">Открыть</string>
+    <string name="read">Чтение</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+    <string name="none">Нет</string>
+    <string name="remove">Убрать</string>
+    <string name="ok">ОК</string>
+    <string name="failed">Ошибка</string>
+    <string name="loading">Загрузка…</string>
+    <string name="hint_package">com.example.app</string>
+    <string name="label_package">Пакет</string>
+    <string name="hint_digits">0</string>
+    <string name="hint_optional">Необязательно</string>
+
+    <!-- Tabs -->
+    <string name="tab_command">Команды</string>
+    <string name="tab_system">Система</string>
+    <string name="tab_daily">Ежедневно</string>
+    <string name="tab_security">Безопасность</string>
+
+    <!-- Command Center -->
+    <string name="cc_telemetry">Телеметрия устройства</string>
+    <string name="cc_device">Устройство</string>
+    <string name="cc_soc">SoC</string>
+    <string name="cc_battery">Батарея</string>
+    <string name="cc_charging">Зарядка</string>
+    <string name="cc_temp">Температура</string>
+    <string name="cc_refresh">Частота обновления</string>
+    <string name="cc_access">Доступ</string>
+    <string name="cc_root">Root</string>
+    <string name="cc_adb">ADB</string>
+    <string name="cc_alerts">Умные оповещения</string>
+    <string name="cc_alert_battery">Заряд выше 80% и идёт зарядка. Отключите зарядное устройство.</string>
+    <string name="cc_alert_temp">Устройство нагрелось. Дайте ему остыть.</string>
+    <string name="cc_alert_none">Оповещений нет.</string>
+    <string name="cc_quick">Быстрые действия</string>
+    <string name="cc_anim_075">Анимация 0,75x</string>
+    <string name="cc_debloat">Удалить bloatware</string>
+    <string name="cc_clear_cache">Очистить кэш</string>
+    <string name="cc_reboot">Перезагрузка</string>
+    <string name="cc_reboot_title">Варианты перезагрузки</string>
+    <string name="cc_reboot_normal">Обычная</string>
+    <string name="cc_reboot_recovery">Recovery</string>
+    <string name="cc_reboot_bootloader">Bootloader</string>
+    <string name="cc_reboot_fastboot">Fastboot</string>
+    <string name="cc_reboot_safe">Безопасный режим</string>
+    <string name="cc_reboot_systemui">Перезапуск SystemUI</string>
+    <string name="cc_profiles">Профили в одно касание</string>
+    <string name="cc_profiles_hint">Нажмите, чтобы увидеть команды, затем примените.</string>
+    <string name="profile_stock">Быстрая настройка</string>
+    <string name="profile_battery">Максимальная экономия</string>
+    <string name="cc_preview">Предпросмотр без запуска</string>
+    <string name="cc_dock">Боковая панель и избранное</string>
+    <string name="cc_dock_hint">Выберите до 4 модулей.</string>
+    <string name="cc_dock_presets">Пресеты панели</string>
+    <string name="cc_dock_full">Панель заполнена. Сначала уберите модуль.</string>
+    <string name="preset_daily">Обычный пользователь</string>
+    <string name="preset_advanced">Продвинутый без root</string>
+    <string name="preset_root">Инженер root и ядра</string>
+    <string name="preset_privacy">Приватность и диагностика</string>
+    <string name="module_anim">Скорость UI</string>
+    <string name="module_debloat">Удаление bloatware</string>
+    <string name="module_battery">Батарея и Doze</string>
+    <string name="module_privacy">Приватность и DNS</string>
+    <string name="module_logcat">Logcat</string>
+    <string name="module_flags">Скрытые флаги</string>
+    <string name="module_hardware">Железо</string>
+    <string name="module_root">Root и ядро</string>
+
+    <!-- System tabs -->
+    <string name="sys_workbench">Workbench</string>
+    <string name="sys_hardware">Железо</string>
+    <string name="sys_root">Root и ядро</string>
+    <string name="deck_ui">UI, экран и скорость</string>
+    <string name="deck_packages">Пакеты и bloatware</string>
+    <string name="deck_battery">Батарея, Doze и AppOps</string>
+    <string name="deck_privacy">Приватность, DNS и разрешения</string>
+    <string name="deck_diag">Диагностика, logcat и макросы</string>
+    <string name="deck_flags">Скрытые флаги и меню</string>
+
+    <!-- Deck 1 -->
+    <string name="d1_scales">Масштаб анимации</string>
+    <string name="d1_window">Окна</string>
+    <string name="d1_transition">Переходы</string>
+    <string name="d1_animator">Аниматор</string>
+    <string name="d1_refresh">Частота обновления (Гц)</string>
+    <string name="d1_min_hz">Мин Гц</string>
+    <string name="d1_max_hz">Макс Гц</string>
+    <string name="d1_density">Плотность (DPI)</string>
+    <string name="d1_resolution">Разрешение (ШxВ)</string>
+    <string name="d1_apply_rollback">Применить с откатом через 15 с</string>
+    <string name="d1_rollback_hint">Изменения откатятся через 15 секунд без подтверждения.</string>
+    <string name="d1_status_icons">Чёрные значки строки состояния</string>
+    <string name="d1_force_dark">Принудительный тёмный режим</string>
+    <string name="d1_write_settings">Разрешить Write Settings</string>
+
+    <!-- Deck 2 -->
+    <string name="d2_search">Поиск приложений</string>
+    <string name="d2_installed">Установленные приложения</string>
+    <string name="d2_actions">Действия с пакетом</string>
+    <string name="d2_disable">Отключить</string>
+    <string name="d2_uninstall">Удалить для пользователя 0</string>
+    <string name="d2_enable">Включить</string>
+    <string name="d2_suspend">Приостановить</string>
+    <string name="d2_unsuspend">Возобновить</string>
+    <string name="d2_compile">Скомпилировать профиль speed</string>
+    <string name="d2_extract">Извлечь APK</string>
+    <string name="d2_clear_cache">Очистить кэш (root)</string>
+    <string name="d2_presets">Пресеты OEM bloatware</string>
+    <string name="d2_disable_safe">Отключить все пакеты SAFE</string>
+    <string name="d2_no_bloat">Для этого пресета нет списка bloatware.</string>
+    <string name="d2_selected">Выбрано</string>
+    <string name="d2_confirm_risky">У этого пакета есть предупреждение о риске. Продолжить?</string>
+    <string name="risk_safe">БЕЗОПАСНО</string>
+    <string name="risk_warn">ВНИМАНИЕ</string>
+    <string name="risk_critical">КРИТИЧНО</string>
+
+    <!-- Deck 3 -->
+    <string name="d3_doze">Doze</string>
+    <string name="d3_force_idle">Принудительный idle</string>
+    <string name="d3_unforce">Отменить принудительный idle</string>
+    <string name="d3_appops">AppOps для wake lock</string>
+    <string name="d3_ignore">Игнорировать</string>
+    <string name="d3_allow">Разрешить</string>
+    <string name="d3_bucket">Группа ожидания</string>
+    <string name="d3_bucket_active">Активен</string>
+    <string name="d3_bucket_working">Working set</string>
+    <string name="d3_bucket_frequent">Часто</string>
+    <string name="d3_bucket_rare">Редко</string>
+    <string name="d3_bucket_restricted">Ограничен</string>
+    <string name="d3_game">Игровой режим</string>
+    <string name="d3_game_perf">Производительность</string>
+    <string name="d3_game_battery">Батарея</string>
+    <string name="d3_game_standard">Стандарт</string>
+    <string name="d3_cached">Макс. кэшируемых процессов</string>
+
+    <!-- Deck 4 -->
+    <string name="d4_dns">Приватный DNS (DoT)</string>
+    <string name="d4_dns_custom">Свой хост</string>
+    <string name="d4_scan">Фоновое сканирование</string>
+    <string name="d4_disable_wifi_scan">Отключить сканирование Wi-Fi</string>
+    <string name="d4_disable_ble_scan">Отключить сканирование BLE</string>
+    <string name="d4_grant">Выдать разрешение</string>
+    <string name="d4_restricted">Ограниченные настройки</string>
+    <string name="d4_open_app_info">Открыть данные приложения</string>
+
+    <!-- Deck 5 -->
+    <string name="d5_logcat">Logcat</string>
+    <string name="d5_filter">Фильтр</string>
+    <string name="d5_view">Загрузить логи</string>
+    <string name="d5_export">Экспорт логов</string>
+    <string name="d5_dumpsys">Парсер dumpsys</string>
+    <string name="d5_battery_info">Батарея</string>
+    <string name="d5_thermal_info">Термика</string>
+    <string name="d5_memory_info">Память</string>
+    <string name="d5_macro">Shell-макрос (.amtprofile)</string>
+    <string name="d5_run_macro">Запустить макрос</string>
+    <string name="d5_save_macro">Сохранить макрос</string>
+
+    <!-- Deck 6 -->
+    <string name="d6_freeform">Оконный режим freeform</string>
+    <string name="d6_desktop">Режим рабочего стола</string>
+    <string name="d6_predictive">Predictive back</string>
+    <string name="d6_tuner">Настройщик SystemUI</string>
+    <string name="d6_radio">Информация о радио</string>
+    <string name="d6_gms">GMS DeviceConfig</string>
+    <string name="d6_dial_code">Код набора скопирован</string>
+
+    <!-- Hardware -->
+    <string name="hw_cpu">CPU и SoC</string>
+    <string name="hw_display">Экран и панель</string>
+    <string name="hw_uniformity">Тест равномерности OLED</string>
+    <string name="hw_sensors">Датчики</string>
+    <string name="hw_network">Сеть и сотовый</string>
+    <string name="hw_ping">Тест ping</string>
+    <string name="hw_perm_audit">Аудит разрешений</string>
+    <string name="hw_reference">Офлайн-справочник</string>
+    <string name="hw_pinout">Распиновка</string>
+    <string name="hw_wire">Сечение провода 12В</string>
+    <string name="hw_obd">Коды OBD-II</string>
+    <string name="hw_cores">Ядра</string>
+    <string name="hw_memory">Память</string>
+    <string name="hw_hdr">HDR</string>
+    <string name="hw_wide_color">Широкий цветовой охват</string>
+    <string name="hw_operator">Оператор</string>
+    <string name="hw_transport">Транспорт</string>
+    <string name="hw_modes">Режимы экрана</string>
+
+    <!-- Root -->
+    <string name="root_status">Статус root</string>
+    <string name="root_available">Root доступен</string>
+    <string name="root_missing">Root недоступен</string>
+    <string name="root_note">Для root-команд нужны Magisk, KernelSU или APatch.</string>
+    <string name="root_governor">CPU governor</string>
+    <string name="root_min_freq">Мин. частота (кГц)</string>
+    <string name="root_max_freq">Макс. частота (кГц)</string>
+    <string name="root_uclamp">uclamp макс.</string>
+    <string name="root_gpu">GPU devfreq</string>
+    <string name="root_io">Планировщик ввода-вывода</string>
+    <string name="root_swappiness">Swappiness (VM/ZRAM)</string>
+    <string name="root_kcal">KCAL RGB</string>
+    <string name="root_wakelocks">Wake lock</string>
+    <string name="root_modules">Модули ядра</string>
+    <string name="root_boot">Сохранение при загрузке (BYOF)</string>
+    <string name="root_install_boot">Установить скрипт загрузки</string>
+    <string name="root_remove_boot">Удалить скрипт загрузки</string>
+    <string name="root_path">Путь</string>
+    <string name="root_value">Значение</string>
+
+    <!-- Daily -->
+    <string name="daily_media">Медиа и ссылки</string>
+    <string name="daily_crypto">Крипто и хранилище</string>
+    <string name="daily_ledger">Учёт и захват</string>
+    <string name="daily_pocket">Карманные инструменты</string>
+
+    <string name="media_cleaner">Очистка медиа: EXIF и GPS</string>
+    <string name="media_pick">Выбрать фото</string>
+    <string name="media_strip">Удалить метаданные и сохранить</string>
+    <string name="media_no_exif">EXIF-данные не найдены.</string>
+    <string name="media_meta">Метаданные</string>
+
+    <string name="link_cleaner">CleanLink и QR</string>
+    <string name="link_url">URL</string>
+    <string name="link_clean">Очистить URL</string>
+    <string name="link_removed">Удалённые трекеры</string>
+    <string name="link_make_qr">Создать QR</string>
+    <string name="link_save_qr">Сохранить QR</string>
+
+    <string name="totp_title">Офлайн TOTP (RFC 6238)</string>
+    <string name="totp_add">Добавить аккаунт</string>
+    <string name="totp_label">Метка</string>
+    <string name="totp_secret">Секрет или URI otpauth://</string>
+
+    <string name="aes_title">Хранилище AES-256-GCM</string>
+    <string name="aes_text">Текст</string>
+    <string name="aes_pass">Парольная фраза</string>
+    <string name="aes_encrypt">Зашифровать</string>
+    <string name="aes_decrypt">Расшифровать</string>
+    <string name="aes_file">Файл</string>
+    <string name="aes_pick_file">Выбрать файл</string>
+    <string name="aes_file_out">Выход</string>
+
+    <string name="scan_title">Сканер документов (PDF)</string>
+    <string name="scan_pick">Выбрать изображение</string>
+    <string name="scan_enhance">Улучшить и сохранить PDF</string>
+    <string name="scan_saved">Сохранённые PDF</string>
+    <string name="scan_page">Страница</string>
+
+    <string name="ledger_title">Офлайн-учёт</string>
+    <string name="ledger_expense">Расход</string>
+    <string name="ledger_income">Доход</string>
+    <string name="ledger_mileage">Пробег (км)</string>
+    <string name="ledger_amount">Сумма</string>
+    <string name="ledger_note">Заметка</string>
+    <string name="ledger_total">Итого</string>
+    <string name="ledger_add">Добавить запись</string>
+    <string name="ledger_income_total">Итого доходов</string>
+    <string name="ledger_mileage_total">Итого путь</string>
+
+    <string name="capture_title">Захват уведомлений и буфера</string>
+    <string name="capture_notif">История уведомлений</string>
+    <string name="capture_clip">История буфера обмена</string>
+    <string name="capture_enable">Включить доступ к уведомлениям</string>
+    <string name="capture_empty">Пока ничего не захвачено.</string>
+
+    <string name="focus_title">Сеанс фокуса</string>
+    <string name="focus_toggle">Старт или стоп</string>
+    <string name="focus_elapsed">Прошло</string>
+
+    <string name="pocket_interval">Интервалы и тренировка</string>
+    <string name="pocket_work">Работа (с)</string>
+    <string name="pocket_rest">Отдых (с)</string>
+    <string name="pocket_rounds">Раунды</string>
+    <string name="pocket_fasting">Таймер голодания</string>
+    <string name="pocket_stopwatch">Секундомер</string>
+    <string name="pocket_lap">Круг</string>
+    <string name="pocket_compass">Компас</string>
+    <string name="pocket_level">Пузырьковый уровень</string>
+    <string name="pocket_db">Шумомер (дБ)</string>
+    <string name="pocket_convert">Конвертер единиц</string>
+    <string name="pocket_flash">Фонарь и свет</string>
+    <string name="pocket_torch">Фонарь</string>
+    <string name="pocket_screen_white">Белый свет</string>
+    <string name="pocket_screen_red">Красный свет</string>
+    <string name="pocket_sos">Строб SOS</string>
+    <string name="pocket_azimuth">Азимут</string>
+    <string name="pocket_value">Значение</string>
+    <string name="pocket_round">Раунд</string>
+    <string name="pocket_session">Сеанс</string>
+    <string name="cat_length">Длина</string>
+    <string name="cat_weight">Масса</string>
+    <string name="cat_temp">Температура</string>
+    <string name="cat_volume">Объём</string>
+    <string name="cat_speed">Скорость</string>
+
+    <!-- Security -->
+    <string name="sec_theme">Тема-хамелеон</string>
+    <string name="theme_oled">OLED Stealth (чистый чёрный)</string>
+    <string name="theme_material">Material You (динамическая)</string>
+    <string name="theme_mono">Graphene монохром</string>
+    <string name="sec_lock">Блокировка приложения</string>
+    <string name="sec_pin">PIN</string>
+    <string name="sec_pin_confirm">Подтвердите PIN</string>
+    <string name="sec_set_pin">Задать PIN</string>
+    <string name="sec_clear_pin">Удалить PIN</string>
+    <string name="sec_lock_on">Блокировка включена</string>
+    <string name="sec_lock_off">Блокировка отключена</string>
+    <string name="sec_duress">PIN принуждения (стирает данные)</string>
+    <string name="sec_set_duress">Задать PIN принуждения</string>
+    <string name="sec_biometric">Разблокировка биометрией</string>
+    <string name="sec_biometric_unavailable">Биометрия недоступна</string>
+    <string name="sec_timeout">Таймаут блокировки</string>
+    <string name="sec_timeout_0">Сразу</string>
+    <string name="sec_timeout_1">1 минута</string>
+    <string name="sec_timeout_2">5 минут</string>
+    <string name="sec_unlock">Разблокировать</string>
+    <string name="sec_wrong_pin">Неверный PIN</string>
+    <string name="sec_pin_mismatch">PIN не совпадают</string>
+    <string name="sec_fill_pin">Введите PIN из 4 и более цифр</string>
+    <string name="sec_biometric_unlock">Использовать биометрию</string>
+    <string name="sec_biometric_title">Разблокировать LIGHT Multitool</string>
+    <string name="sec_use_pin">Использовать PIN</string>
+    <string name="sec_display">Экран и приватность</string>
+    <string name="sec_compact">Компактная плотность (инженер)</string>
+    <string name="sec_demo">Демо-режим (скрыть ID)</string>
+    <string name="sec_secure_lock">Защищённый экран блокировки (без скриншотов)</string>
+    <string name="sec_usb">Оповещение о USB-вторжении</string>
+    <string name="sec_usb_connected">USB-устройство подключено</string>
+    <string name="sec_usb_none">Нет USB-устройства</string>
+    <string name="sec_usb_alert">USB-устройство подключено во время сеанса</string>
+    <string name="sec_signature">SHA-256 сертификата подписи APK</string>
+    <string name="sec_panic">Экстренное стирание</string>
+    <string name="sec_panic_desc">Удаляет все данные приложения, базы данных и приватные файлы.</string>
+    <string name="sec_panic_confirm">Стереть все данные?</string>
+    <string name="sec_wiped">Все данные стёрты</string>
+</resources>

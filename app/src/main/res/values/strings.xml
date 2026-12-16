@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIGHT Multitool</string>
+
+    <!-- Common -->
+    <string name="apply">Apply</string>
+    <string name="reset">Reset</string>
+    <string name="run">Run</string>
+    <string name="copy">Copy</string>
+    <string name="delete">Delete</string>
+    <string name="add">Add</string>
+    <string name="save">Save</string>
+    <string name="refresh">Refresh</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="clear">Clear</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="enabled">Enabled</string>
+    <string name="disabled">Disabled</string>
+    <string name="unknown">Unknown</string>
+    <string name="open_settings">Open settings</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="auto">Auto</string>
+    <string name="result">Result</string>
+    <string name="copied">Copied</string>
+    <string name="saved">Saved</string>
+    <string name="search">Search</string>
+    <string name="export">Export</string>
+    <string name="open">Open</string>
+    <string name="read">Read</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="none">None</string>
+    <string name="remove">Remove</string>
+    <string name="ok">OK</string>
+    <string name="failed">Failed</string>
+    <string name="loading">Loading…</string>
+    <string name="hint_package">com.example.app</string>
+    <string name="label_package">Package</string>
+    <string name="hint_digits">0</string>
+    <string name="hint_optional">Optional</string>
+
+    <!-- Tabs -->
+    <string name="tab_command">Command</string>
+    <string name="tab_system">System</string>
+    <string name="tab_daily">Daily</string>
+    <string name="tab_security">Security</string>
+
+    <!-- Command Center -->
+    <string name="cc_telemetry">Device telemetry</string>
+    <string name="cc_device">Device</string>
+    <string name="cc_soc">SoC</string>
+    <string name="cc_battery">Battery</string>
+    <string name="cc_charging">Charging</string>
+    <string name="cc_temp">Temperature</string>
+    <string name="cc_refresh">Refresh rate</string>
+    <string name="cc_access">Access</string>
+    <string name="cc_root">Root</string>
+    <string name="cc_adb">ADB</string>
+    <string name="cc_alerts">Smart alerts</string>
+    <string name="cc_alert_battery">Battery is above 80% and charging. Unplug the charger.</string>
+    <string name="cc_alert_temp">Device is hot. Let it cool down.</string>
+    <string name="cc_alert_none">No alerts.</string>
+    <string name="cc_quick">Quick actions</string>
+    <string name="cc_anim_075">Animation 0.75x</string>
+    <string name="cc_debloat">Debloat</string>
+    <string name="cc_clear_cache">Clear cache</string>
+    <string name="cc_reboot">Reboot</string>
+    <string name="cc_reboot_title">Reboot options</string>
+    <string name="cc_reboot_normal">Normal</string>
+    <string name="cc_reboot_recovery">Recovery</string>
+    <string name="cc_reboot_bootloader">Bootloader</string>
+    <string name="cc_reboot_fastboot">Fastboot</string>
+    <string name="cc_reboot_safe">Safe mode</string>
+    <string name="cc_reboot_systemui">Restart SystemUI</string>
+    <string name="cc_profiles">One-touch profiles</string>
+    <string name="cc_profiles_hint">Tap to preview the commands, then apply.</string>
+    <string name="profile_stock">Quick stock tuning</string>
+    <string name="profile_battery">Max battery saver</string>
+    <string name="cc_preview">Dry-run preview</string>
+    <string name="cc_dock">Edge dock and favorites</string>
+    <string name="cc_dock_hint">Pick up to 4 modules.</string>
+    <string name="cc_dock_presets">Dock presets</string>
+    <string name="cc_dock_full">Dock is full. Remove one module first.</string>
+    <string name="preset_daily">Daily user</string>
+    <string name="preset_advanced">Advanced user, no root</string>
+    <string name="preset_root">Root and kernel engineer</string>
+    <string name="preset_privacy">Privacy and diagnostics</string>
+    <string name="module_anim">UI speed</string>
+    <string name="module_debloat">Debloat</string>
+    <string name="module_battery">Battery and Doze</string>
+    <string name="module_privacy">Privacy and DNS</string>
+    <string name="module_logcat">Logcat</string>
+    <string name="module_flags">Hidden flags</string>
+    <string name="module_hardware">Hardware</string>
+    <string name="module_root">Root and kernel</string>
+
+    <!-- System tabs -->
+    <string name="sys_workbench">Workbench</string>
+    <string name="sys_hardware">Hardware</string>
+    <string name="sys_root">Root and kernel</string>
+    <string name="deck_ui">UI, display and speed</string>
+    <string name="deck_packages">Packages and bloat</string>
+    <string name="deck_battery">Battery, Doze and AppOps</string>
+    <string name="deck_privacy">Privacy, DNS and permissions</string>
+    <string name="deck_diag">Diagnostics, logcat and macros</string>
+    <string name="deck_flags">Hidden flags and menus</string>
+
+    <!-- Deck 1 -->
+    <string name="d1_scales">Animation scales</string>
+    <string name="d1_window">Window</string>
+    <string name="d1_transition">Transition</string>
+    <string name="d1_animator">Animator</string>
+    <string name="d1_refresh">Refresh rate (Hz)</string>
+    <string name="d1_min_hz">Min Hz</string>
+    <string name="d1_max_hz">Max Hz</string>
+    <string name="d1_density">Density (DPI)</string>
+    <string name="d1_resolution">Resolution (WxH)</string>
+    <string name="d1_apply_rollback">Apply with 15s rollback</string>
+    <string name="d1_rollback_hint">Changes revert after 15 seconds unless you confirm.</string>
+    <string name="d1_status_icons">Black status bar icons</string>
+    <string name="d1_force_dark">Force Dark mode</string>
+    <string name="d1_write_settings">Allow Write Settings</string>
+
+    <!-- Deck 2 -->
+    <string name="d2_search">Search apps</string>
+    <string name="d2_installed">Installed apps</string>
+    <string name="d2_actions">Package actions</string>
+    <string name="d2_disable">Disable</string>
+    <string name="d2_uninstall">Uninstall for user 0</string>
+    <string name="d2_enable">Enable</string>
+    <string name="d2_suspend">Suspend</string>
+    <string name="d2_unsuspend">Unsuspend</string>
+    <string name="d2_compile">Compile speed profile</string>
+    <string name="d2_extract">Extract APK</string>
+    <string name="d2_clear_cache">Clear cache (root)</string>
+    <string name="d2_presets">OEM bloat presets</string>
+    <string name="d2_disable_safe">Disable all SAFE packages</string>
+    <string name="d2_no_bloat">No bloat list for this preset.</string>
+    <string name="d2_selected">Selected</string>
+    <string name="d2_confirm_risky">This package has a risk warning. Continue?</string>
+    <string name="risk_safe">SAFE</string>
+    <string name="risk_warn">WARN</string>
+    <string name="risk_critical">CRITICAL</string>
+
+    <!-- Deck 3 -->
+    <string name="d3_doze">Doze</string>
+    <string name="d3_force_idle">Force idle</string>
+    <string name="d3_unforce">Cancel force idle</string>
+    <string name="d3_appops">Wake lock AppOps</string>
+    <string name="d3_ignore">Ignore</string>
+    <string name="d3_allow">Allow</string>
+    <string name="d3_bucket">Standby bucket</string>
+    <string name="d3_bucket_active">Active</string>
+    <string name="d3_bucket_working">Working set</string>
+    <string name="d3_bucket_frequent">Frequent</string>
+    <string name="d3_bucket_rare">Rare</string>
+    <string name="d3_bucket_restricted">Restricted</string>
+    <string name="d3_game">Game mode</string>
+    <string name="d3_game_perf">Performance</string>
+    <string name="d3_game_battery">Battery</string>
+    <string name="d3_game_standard">Standard</string>
+    <string name="d3_cached">Max cached processes</string>
+
+    <!-- Deck 4 -->
+    <string name="d4_dns">Private DNS (DoT)</string>
+    <string name="d4_dns_custom">Custom hostname</string>
+    <string name="d4_scan">Background scans</string>
+    <string name="d4_disable_wifi_scan">Disable Wi-Fi scan</string>
+    <string name="d4_disable_ble_scan">Disable BLE scan</string>
+    <string name="d4_grant">Grant runtime permission</string>
+    <string name="d4_restricted">Restricted settings</string>
+    <string name="d4_open_app_info">Open app info</string>
+
+    <!-- Deck 5 -->
+    <string name="d5_logcat">Logcat</string>
+    <string name="d5_filter">Filter</string>
+    <string name="d5_view">Load logs</string>
+    <string name="d5_export">Export logs</string>
+    <string name="d5_dumpsys">Dumpsys parser</string>
+    <string name="d5_battery_info">Battery</string>
+    <string name="d5_thermal_info">Thermal</string>
+    <string name="d5_memory_info">Memory</string>
+    <string name="d5_macro">Shell macro (.amtprofile)</string>
+    <string name="d5_run_macro">Run macro</string>
+    <string name="d5_save_macro">Save macro</string>
+
+    <!-- Deck 6 -->
+    <string name="d6_freeform">Freeform windows</string>
+    <string name="d6_desktop">Desktop mode</string>
+    <string name="d6_predictive">Predictive back</string>
+    <string name="d6_tuner">SystemUI tuner</string>
+    <string name="d6_radio">Radio info</string>
+    <string name="d6_gms">GMS DeviceConfig</string>
+    <string name="d6_dial_code">Dial code copied</string>
+
+    <!-- Hardware -->
+    <string name="hw_cpu">CPU and SoC</string>
+    <string name="hw_display">Display and panel</string>
+    <string name="hw_uniformity">OLED uniformity test</string>
+    <string name="hw_sensors">Sensors</string>
+    <string name="hw_network">Network and cellular</string>
+    <string name="hw_ping">Ping test</string>
+    <string name="hw_perm_audit">App permission auditor</string>
+    <string name="hw_reference">Offline field reference</string>
+    <string name="hw_pinout">Pinouts</string>
+    <string name="hw_wire">12V wire gauge</string>
+    <string name="hw_obd">OBD-II codes</string>
+    <string name="hw_cores">Cores</string>
+    <string name="hw_memory">Memory</string>
+    <string name="hw_hdr">HDR</string>
+    <string name="hw_wide_color">Wide color gamut</string>
+    <string name="hw_operator">Operator</string>
+    <string name="hw_transport">Transport</string>
+    <string name="hw_modes">Display modes</string>
+
+    <!-- Root -->
+    <string name="root_status">Root status</string>
+    <string name="root_available">Root is available</string>
+    <string name="root_missing">Root is not available</string>
+    <string name="root_note">Root commands need Magisk, KernelSU or APatch.</string>
+    <string name="root_governor">CPU governor</string>
+    <string name="root_min_freq">Min frequency (kHz)</string>
+    <string name="root_max_freq">Max frequency (kHz)</string>
+    <string name="root_uclamp">uclamp max</string>
+    <string name="root_gpu">GPU devfreq</string>
+    <string name="root_io">I/O scheduler</string>
+    <string name="root_swappiness">Swappiness (VM/ZRAM)</string>
+    <string name="root_kcal">KCAL RGB</string>
+    <string name="root_wakelocks">Wake locks</string>
+    <string name="root_modules">Kernel modules</string>
+    <string name="root_boot">Boot persistence (BYOF)</string>
+    <string name="root_install_boot">Install boot script</string>
+    <string name="root_remove_boot">Remove boot script</string>
+    <string name="root_path">Path</string>
+    <string name="root_value">Value</string>
+
+    <!-- Daily -->
+    <string name="daily_media">Media and links</string>
+    <string name="daily_crypto">Crypto and vault</string>
+    <string name="daily_ledger">Ledger and capture</string>
+    <string name="daily_pocket">Pocket tools</string>
+
+    <string name="media_cleaner">Media cleaner: EXIF and GPS</string>
+    <string name="media_pick">Pick photo</string>
+    <string name="media_strip">Strip and save</string>
+    <string name="media_no_exif">No EXIF data found.</string>
+    <string name="media_meta">Metadata</string>
+
+    <string name="link_cleaner">CleanLink and QR</string>
+    <string name="link_url">URL</string>
+    <string name="link_clean">Clean URL</string>
+    <string name="link_removed">Removed trackers</string>
+    <string name="link_make_qr">Make QR</string>
+    <string name="link_save_qr">Save QR</string>
+
+    <string name="totp_title">Offline TOTP (RFC 6238)</string>
+    <string name="totp_add">Add account</string>
+    <string name="totp_label">Label</string>
+    <string name="totp_secret">Secret or otpauth:// URI</string>
+
+    <string name="aes_title">AES-256-GCM vault</string>
+    <string name="aes_text">Text</string>
+    <string name="aes_pass">Passphrase</string>
+    <string name="aes_encrypt">Encrypt</string>
+    <string name="aes_decrypt">Decrypt</string>
+    <string name="aes_file">File</string>
+    <string name="aes_pick_file">Pick file</string>
+    <string name="aes_file_out">Output</string>
+
+    <string name="scan_title">Document scanner (PDF)</string>
+    <string name="scan_pick">Pick image</string>
+    <string name="scan_enhance">Enhance and save PDF</string>
+    <string name="scan_saved">Saved PDFs</string>
+    <string name="scan_page">Page</string>
+
+    <string name="ledger_title">Offline ledger</string>
+    <string name="ledger_expense">Expense</string>
+    <string name="ledger_income">Income</string>
+    <string name="ledger_mileage">Mileage (km)</string>
+    <string name="ledger_amount">Amount</string>
+    <string name="ledger_note">Note</string>
+    <string name="ledger_total">Total</string>
+    <string name="ledger_add">Add entry</string>
+    <string name="ledger_income_total">Income total</string>
+    <string name="ledger_mileage_total">Distance total</string>
+
+    <string name="capture_title">Alert and clip catcher</string>
+    <string name="capture_notif">Notification history</string>
+    <string name="capture_clip">Clipboard history</string>
+    <string name="capture_enable">Enable notification access</string>
+    <string name="capture_empty">Nothing captured yet.</string>
+
+    <string name="focus_title">Focus session</string>
+    <string name="focus_toggle">Start or stop</string>
+    <string name="focus_elapsed">Elapsed</string>
+
+    <string name="pocket_interval">Interval and bench</string>
+    <string name="pocket_work">Work (s)</string>
+    <string name="pocket_rest">Rest (s)</string>
+    <string name="pocket_rounds">Rounds</string>
+    <string name="pocket_fasting">Fasting timer</string>
+    <string name="pocket_stopwatch">Stopwatch</string>
+    <string name="pocket_lap">Lap</string>
+    <string name="pocket_compass">Compass</string>
+    <string name="pocket_level">Bubble level</string>
+    <string name="pocket_db">Sound meter (dB)</string>
+    <string name="pocket_convert">Unit converter</string>
+    <string name="pocket_flash">Flashlight and light</string>
+    <string name="pocket_torch">Torch</string>
+    <string name="pocket_screen_white">White light</string>
+    <string name="pocket_screen_red">Red light</string>
+    <string name="pocket_sos">SOS strobe</string>
+    <string name="pocket_azimuth">Azimuth</string>
+    <string name="pocket_value">Value</string>
+    <string name="pocket_round">Round</string>
+    <string name="pocket_session">Session</string>
+    <string name="cat_length">Length</string>
+    <string name="cat_weight">Weight</string>
+    <string name="cat_temp">Temperature</string>
+    <string name="cat_volume">Volume</string>
+    <string name="cat_speed">Speed</string>
+
+    <!-- Security -->
+    <string name="sec_theme">Chameleon theme</string>
+    <string name="theme_oled">OLED Stealth (pure black)</string>
+    <string name="theme_material">Material You (dynamic)</string>
+    <string name="theme_mono">Graphene Monochrome</string>
+    <string name="sec_lock">App lock</string>
+    <string name="sec_pin">PIN</string>
+    <string name="sec_pin_confirm">Confirm PIN</string>
+    <string name="sec_set_pin">Set PIN</string>
+    <string name="sec_clear_pin">Remove PIN</string>
+    <string name="sec_lock_on">Lock is enabled</string>
+    <string name="sec_lock_off">Lock is disabled</string>
+    <string name="sec_duress">Duress PIN (wipes data)</string>
+    <string name="sec_set_duress">Set duress PIN</string>
+    <string name="sec_biometric">Unlock with biometrics</string>
+    <string name="sec_biometric_unavailable">Biometrics are not available</string>
+    <string name="sec_timeout">Lock timeout</string>
+    <string name="sec_timeout_0">Immediately</string>
+    <string name="sec_timeout_1">1 minute</string>
+    <string name="sec_timeout_2">5 minutes</string>
+    <string name="sec_unlock">Unlock</string>
+    <string name="sec_wrong_pin">Wrong PIN</string>
+    <string name="sec_pin_mismatch">PINs do not match</string>
+    <string name="sec_fill_pin">Enter a PIN of at least 4 digits</string>
+    <string name="sec_biometric_unlock">Use biometrics</string>
+    <string name="sec_biometric_title">Unlock LIGHT Multitool</string>
+    <string name="sec_use_pin">Use PIN</string>
+    <string name="sec_display">Display and privacy</string>
+    <string name="sec_compact">Compact density (engineer)</string>
+    <string name="sec_demo">Demo mode (hide identifiers)</string>
+    <string name="sec_secure_lock">Secure lock screen (no screenshots)</string>
+    <string name="sec_usb">USB intrusion alert</string>
+    <string name="sec_usb_connected">USB device connected</string>
+    <string name="sec_usb_none">No USB device connected</string>
+    <string name="sec_usb_alert">USB device attached during active session</string>
+    <string name="sec_signature">APK signing certificate SHA-256</string>
+    <string name="sec_panic">Panic wipe</string>
+    <string name="sec_panic_desc">Deletes all app data, databases and private files.</string>
+    <string name="sec_panic_confirm">Wipe all data?</string>
+    <string name="sec_wiped">All data wiped</string>
+</resources>

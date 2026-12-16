@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIGHT Multitool</string>
+
+    <!-- Common -->
+    <string name="apply">应用</string>
+    <string name="reset">重置</string>
+    <string name="run">运行</string>
+    <string name="copy">复制</string>
+    <string name="delete">删除</string>
+    <string name="add">添加</string>
+    <string name="save">保存</string>
+    <string name="refresh">刷新</string>
+    <string name="start">开始</string>
+    <string name="stop">停止</string>
+    <string name="pause">暂停</string>
+    <string name="resume">继续</string>
+    <string name="clear">清除</string>
+    <string name="confirm">确认</string>
+    <string name="cancel">取消</string>
+    <string name="close">关闭</string>
+    <string name="enabled">已启用</string>
+    <string name="disabled">已禁用</string>
+    <string name="unknown">未知</string>
+    <string name="open_settings">打开设置</string>
+    <string name="on">开</string>
+    <string name="off">关</string>
+    <string name="auto">自动</string>
+    <string name="result">结果</string>
+    <string name="copied">已复制</string>
+    <string name="saved">已保存</string>
+    <string name="search">搜索</string>
+    <string name="export">导出</string>
+    <string name="open">打开</string>
+    <string name="read">读取</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="none">无</string>
+    <string name="remove">移除</string>
+    <string name="ok">确定</string>
+    <string name="failed">失败</string>
+    <string name="loading">加载中…</string>
+    <string name="hint_package">com.example.app</string>
+    <string name="label_package">包名</string>
+    <string name="hint_digits">0</string>
+    <string name="hint_optional">可选</string>
+
+    <!-- Tabs -->
+    <string name="tab_command">命令</string>
+    <string name="tab_system">系统</string>
+    <string name="tab_daily">日常</string>
+    <string name="tab_security">安全</string>
+
+    <!-- Command Center -->
+    <string name="cc_telemetry">设备遥测</string>
+    <string name="cc_device">设备</string>
+    <string name="cc_soc">SoC</string>
+    <string name="cc_battery">电池</string>
+    <string name="cc_charging">充电中</string>
+    <string name="cc_temp">温度</string>
+    <string name="cc_refresh">刷新率</string>
+    <string name="cc_access">访问权限</string>
+    <string name="cc_root">Root</string>
+    <string name="cc_adb">ADB</string>
+    <string name="cc_alerts">智能提醒</string>
+    <string name="cc_alert_battery">电量超过 80% 且正在充电。请拔掉充电器。</string>
+    <string name="cc_alert_temp">设备过热，请降温。</string>
+    <string name="cc_alert_none">没有提醒。</string>
+    <string name="cc_quick">快捷操作</string>
+    <string name="cc_anim_075">动画 0.75 倍</string>
+    <string name="cc_debloat">精简应用</string>
+    <string name="cc_clear_cache">清除缓存</string>
+    <string name="cc_reboot">重启</string>
+    <string name="cc_reboot_title">重启选项</string>
+    <string name="cc_reboot_normal">正常</string>
+    <string name="cc_reboot_recovery">Recovery</string>
+    <string name="cc_reboot_bootloader">Bootloader</string>
+    <string name="cc_reboot_fastboot">Fastboot</string>
+    <string name="cc_reboot_safe">安全模式</string>
+    <string name="cc_reboot_systemui">重启 SystemUI</string>
+    <string name="cc_profiles">一键配置</string>
+    <string name="cc_profiles_hint">点击预览命令，然后应用。</string>
+    <string name="profile_stock">快速原生调校</string>
+    <string name="profile_battery">最大省电</string>
+    <string name="cc_preview">预演预览</string>
+    <string name="cc_dock">边缘停靠栏与收藏</string>
+    <string name="cc_dock_hint">最多选择 4 个模块。</string>
+    <string name="cc_dock_presets">停靠栏预设</string>
+    <string name="cc_dock_full">停靠栏已满，请先移除一个模块。</string>
+    <string name="preset_daily">日常用户</string>
+    <string name="preset_advanced">高级用户（无 Root）</string>
+    <string name="preset_root">Root 与内核工程师</string>
+    <string name="preset_privacy">隐私与诊断</string>
+    <string name="module_anim">界面速度</string>
+    <string name="module_debloat">精简应用</string>
+    <string name="module_battery">电池与 Doze</string>
+    <string name="module_privacy">隐私与 DNS</string>
+    <string name="module_logcat">Logcat</string>
+    <string name="module_flags">隐藏开关</string>
+    <string name="module_hardware">硬件</string>
+    <string name="module_root">Root 与内核</string>
+
+    <!-- System tabs -->
+    <string name="sys_workbench">工作台</string>
+    <string name="sys_hardware">硬件</string>
+    <string name="sys_root">Root 与内核</string>
+    <string name="deck_ui">界面、显示与速度</string>
+    <string name="deck_packages">应用包与预装软件</string>
+    <string name="deck_battery">电池、Doze 与 AppOps</string>
+    <string name="deck_privacy">隐私、DNS 与权限</string>
+    <string name="deck_diag">诊断、logcat 与宏</string>
+    <string name="deck_flags">隐藏开关与菜单</string>
+
+    <!-- Deck 1 -->
+    <string name="d1_scales">动画缩放</string>
+    <string name="d1_window">窗口</string>
+    <string name="d1_transition">过渡</string>
+    <string name="d1_animator">动画时长</string>
+    <string name="d1_refresh">刷新率 (Hz)</string>
+    <string name="d1_min_hz">最低 Hz</string>
+    <string name="d1_max_hz">最高 Hz</string>
+    <string name="d1_density">密度 (DPI)</string>
+    <string name="d1_resolution">分辨率 (宽x高)</string>
+    <string name="d1_apply_rollback">应用（15 秒后回滚）</string>
+    <string name="d1_rollback_hint">未确认时，更改将在 15 秒后恢复。</string>
+    <string name="d1_status_icons">黑色状态栏图标</string>
+    <string name="d1_force_dark">强制深色模式</string>
+    <string name="d1_write_settings">允许修改系统设置</string>
+
+    <!-- Deck 2 -->
+    <string name="d2_search">搜索应用</string>
+    <string name="d2_installed">已安装应用</string>
+    <string name="d2_actions">应用包操作</string>
+    <string name="d2_disable">禁用</string>
+    <string name="d2_uninstall">为用户 0 卸载</string>
+    <string name="d2_enable">启用</string>
+    <string name="d2_suspend">挂起</string>
+    <string name="d2_unsuspend">恢复</string>
+    <string name="d2_compile">编译 speed 配置文件</string>
+    <string name="d2_extract">提取 APK</string>
+    <string name="d2_clear_cache">清除缓存 (root)</string>
+    <string name="d2_presets">厂商预装预设</string>
+    <string name="d2_disable_safe">禁用所有 SAFE 包</string>
+    <string name="d2_no_bloat">此预设没有预装列表。</string>
+    <string name="d2_selected">已选择</string>
+    <string name="d2_confirm_risky">此包有风险警告。继续吗？</string>
+    <string name="risk_safe">安全</string>
+    <string name="risk_warn">注意</string>
+    <string name="risk_critical">严重</string>
+
+    <!-- Deck 3 -->
+    <string name="d3_doze">Doze</string>
+    <string name="d3_force_idle">强制空闲</string>
+    <string name="d3_unforce">取消强制空闲</string>
+    <string name="d3_appops">唤醒锁 AppOps</string>
+    <string name="d3_ignore">忽略</string>
+    <string name="d3_allow">允许</string>
+    <string name="d3_bucket">待机分组</string>
+    <string name="d3_bucket_active">活跃</string>
+    <string name="d3_bucket_working">工作集</string>
+    <string name="d3_bucket_frequent">频繁</string>
+    <string name="d3_bucket_rare">罕见</string>
+    <string name="d3_bucket_restricted">受限</string>
+    <string name="d3_game">游戏模式</string>
+    <string name="d3_game_perf">性能</string>
+    <string name="d3_game_battery">省电</string>
+    <string name="d3_game_standard">标准</string>
+    <string name="d3_cached">缓存进程上限</string>
+
+    <!-- Deck 4 -->
+    <string name="d4_dns">私人 DNS (DoT)</string>
+    <string name="d4_dns_custom">自定义主机名</string>
+    <string name="d4_scan">后台扫描</string>
+    <string name="d4_disable_wifi_scan">禁用 Wi-Fi 扫描</string>
+    <string name="d4_disable_ble_scan">禁用 BLE 扫描</string>
+    <string name="d4_grant">授予运行时权限</string>
+    <string name="d4_restricted">受限设置</string>
+    <string name="d4_open_app_info">打开应用信息</string>
+
+    <!-- Deck 5 -->
+    <string name="d5_logcat">Logcat</string>
+    <string name="d5_filter">过滤</string>
+    <string name="d5_view">加载日志</string>
+    <string name="d5_export">导出日志</string>
+    <string name="d5_dumpsys">Dumpsys 解析器</string>
+    <string name="d5_battery_info">电池</string>
+    <string name="d5_thermal_info">温度</string>
+    <string name="d5_memory_info">内存</string>
+    <string name="d5_macro">Shell 宏 (.amtprofile)</string>
+    <string name="d5_run_macro">运行宏</string>
+    <string name="d5_save_macro">保存宏</string>
+
+    <!-- Deck 6 -->
+    <string name="d6_freeform">自由窗口</string>
+    <string name="d6_desktop">桌面模式</string>
+    <string name="d6_predictive">预测式返回</string>
+    <string name="d6_tuner">SystemUI 调谐器</string>
+    <string name="d6_radio">无线电信息</string>
+    <string name="d6_gms">GMS DeviceConfig</string>
+    <string name="d6_dial_code">已复制拨号代码</string>
+
+    <!-- Hardware -->
+    <string name="hw_cpu">CPU 与 SoC</string>
+    <string name="hw_display">显示屏与面板</string>
+    <string name="hw_uniformity">OLED 均匀性测试</string>
+    <string name="hw_sensors">传感器</string>
+    <string name="hw_network">网络与蜂窝</string>
+    <string name="hw_ping">Ping 测试</string>
+    <string name="hw_perm_audit">应用权限审计</string>
+    <string name="hw_reference">离线现场参考</string>
+    <string name="hw_pinout">引脚定义</string>
+    <string name="hw_wire">12V 线径</string>
+    <string name="hw_obd">OBD-II 故障码</string>
+    <string name="hw_cores">核心</string>
+    <string name="hw_memory">内存</string>
+    <string name="hw_hdr">HDR</string>
+    <string name="hw_wide_color">广色域</string>
+    <string name="hw_operator">运营商</string>
+    <string name="hw_transport">传输方式</string>
+    <string name="hw_modes">显示模式</string>
+
+    <!-- Root -->
+    <string name="root_status">Root 状态</string>
+    <string name="root_available">Root 可用</string>
+    <string name="root_missing">Root 不可用</string>
+    <string name="root_note">Root 命令需要 Magisk、KernelSU 或 APatch。</string>
+    <string name="root_governor">CPU 调速器</string>
+    <string name="root_min_freq">最低频率 (kHz)</string>
+    <string name="root_max_freq">最高频率 (kHz)</string>
+    <string name="root_uclamp">uclamp 最大值</string>
+    <string name="root_gpu">GPU devfreq</string>
+    <string name="root_io">I/O 调度器</string>
+    <string name="root_swappiness">Swappiness (VM/ZRAM)</string>
+    <string name="root_kcal">KCAL RGB</string>
+    <string name="root_wakelocks">唤醒锁</string>
+    <string name="root_modules">内核模块</string>
+    <string name="root_boot">开机持久化 (BYOF)</string>
+    <string name="root_install_boot">安装启动脚本</string>
+    <string name="root_remove_boot">移除启动脚本</string>
+    <string name="root_path">路径</string>
+    <string name="root_value">值</string>
+
+    <!-- Daily -->
+    <string name="daily_media">媒体与链接</string>
+    <string name="daily_crypto">加密与保险库</string>
+    <string name="daily_ledger">账本与记录</string>
+    <string name="daily_pocket">口袋工具</string>
+
+    <string name="media_cleaner">媒体清理：EXIF 与 GPS</string>
+    <string name="media_pick">选择照片</string>
+    <string name="media_strip">移除元数据并保存</string>
+    <string name="media_no_exif">没有 EXIF 数据。</string>
+    <string name="media_meta">元数据</string>
+
+    <string name="link_cleaner">CleanLink 与二维码</string>
+    <string name="link_url">URL</string>
+    <string name="link_clean">清理 URL</string>
+    <string name="link_removed">已移除跟踪参数</string>
+    <string name="link_make_qr">生成二维码</string>
+    <string name="link_save_qr">保存二维码</string>
+
+    <string name="totp_title">离线 TOTP (RFC 6238)</string>
+    <string name="totp_add">添加账户</string>
+    <string name="totp_label">标签</string>
+    <string name="totp_secret">密钥或 otpauth:// URI</string>
+
+    <string name="aes_title">AES-256-GCM 保险库</string>
+    <string name="aes_text">文本</string>
+    <string name="aes_pass">口令</string>
+    <string name="aes_encrypt">加密</string>
+    <string name="aes_decrypt">解密</string>
+    <string name="aes_file">文件</string>
+    <string name="aes_pick_file">选择文件</string>
+    <string name="aes_file_out">输出</string>
+
+    <string name="scan_title">文档扫描 (PDF)</string>
+    <string name="scan_pick">选择图片</string>
+    <string name="scan_enhance">增强并保存 PDF</string>
+    <string name="scan_saved">已保存的 PDF</string>
+    <string name="scan_page">页</string>
+
+    <string name="ledger_title">离线账本</string>
+    <string name="ledger_expense">支出</string>
+    <string name="ledger_income">收入</string>
+    <string name="ledger_mileage">里程 (km)</string>
+    <string name="ledger_amount">金额</string>
+    <string name="ledger_note">备注</string>
+    <string name="ledger_total">合计</string>
+    <string name="ledger_add">添加记录</string>
+    <string name="ledger_income_total">收入合计</string>
+    <string name="ledger_mileage_total">里程合计</string>
+
+    <string name="capture_title">通知与剪贴板捕获</string>
+    <string name="capture_notif">通知历史</string>
+    <string name="capture_clip">剪贴板历史</string>
+    <string name="capture_enable">启用通知访问</string>
+    <string name="capture_empty">尚未捕获任何内容。</string>
+
+    <string name="focus_title">专注时段</string>
+    <string name="focus_toggle">开始或停止</string>
+    <string name="focus_elapsed">已过时间</string>
+
+    <string name="pocket_interval">间歇与训练</string>
+    <string name="pocket_work">运动 (秒)</string>
+    <string name="pocket_rest">休息 (秒)</string>
+    <string name="pocket_rounds">回合</string>
+    <string name="pocket_fasting">断食计时器</string>
+    <string name="pocket_stopwatch">秒表</string>
+    <string name="pocket_lap">计圈</string>
+    <string name="pocket_compass">指南针</string>
+    <string name="pocket_level">水平仪</string>
+    <string name="pocket_db">分贝计 (dB)</string>
+    <string name="pocket_convert">单位换算</string>
+    <string name="pocket_flash">手电筒与灯光</string>
+    <string name="pocket_torch">手电筒</string>
+    <string name="pocket_screen_white">白光</string>
+    <string name="pocket_screen_red">红光</string>
+    <string name="pocket_sos">SOS 频闪</string>
+    <string name="pocket_azimuth">方位角</string>
+    <string name="pocket_value">数值</string>
+    <string name="pocket_round">回合</string>
+    <string name="pocket_session">时段</string>
+    <string name="cat_length">长度</string>
+    <string name="cat_weight">重量</string>
+    <string name="cat_temp">温度</string>
+    <string name="cat_volume">体积</string>
+    <string name="cat_speed">速度</string>
+
+    <!-- Security -->
+    <string name="sec_theme">变色龙主题</string>
+    <string name="theme_oled">OLED Stealth（纯黑）</string>
+    <string name="theme_material">Material You（动态）</string>
+    <string name="theme_mono">Graphene 单色</string>
+    <string name="sec_lock">应用锁</string>
+    <string name="sec_pin">PIN</string>
+    <string name="sec_pin_confirm">确认 PIN</string>
+    <string name="sec_set_pin">设置 PIN</string>
+    <string name="sec_clear_pin">移除 PIN</string>
+    <string name="sec_lock_on">已启用应用锁</string>
+    <string name="sec_lock_off">已关闭应用锁</string>
+    <string name="sec_duress">紧急 PIN（清除数据）</string>
+    <string name="sec_set_duress">设置紧急 PIN</string>
+    <string name="sec_biometric">使用生物识别解锁</string>
+    <string name="sec_biometric_unavailable">生物识别不可用</string>
+    <string name="sec_timeout">锁定超时</string>
+    <string name="sec_timeout_0">立即</string>
+    <string name="sec_timeout_1">1 分钟</string>
+    <string name="sec_timeout_2">5 分钟</string>
+    <string name="sec_unlock">解锁</string>
+    <string name="sec_wrong_pin">PIN 错误</string>
+    <string name="sec_pin_mismatch">两次 PIN 不一致</string>
+    <string name="sec_fill_pin">请输入至少 4 位 PIN</string>
+    <string name="sec_biometric_unlock">使用生物识别</string>
+    <string name="sec_biometric_title">解锁 LIGHT Multitool</string>
+    <string name="sec_use_pin">使用 PIN</string>
+    <string name="sec_display">显示与隐私</string>
+    <string name="sec_compact">紧凑密度（工程师）</string>
+    <string name="sec_demo">演示模式（隐藏标识）</string>
+    <string name="sec_secure_lock">安全锁屏（禁止截图）</string>
+    <string name="sec_usb">USB 入侵提醒</string>
+    <string name="sec_usb_connected">已连接 USB 设备</string>
+    <string name="sec_usb_none">未连接 USB 设备</string>
+    <string name="sec_usb_alert">活动会话期间接入了 USB 设备</string>
+    <string name="sec_signature">APK 签名证书 SHA-256</string>
+    <string name="sec_panic">紧急清除</string>
+    <string name="sec_panic_desc">删除所有应用数据、数据库和私有文件。</string>
+    <string name="sec_panic_confirm">清除所有数据？</string>
+    <string name="sec_wiped">所有数据已清除</string>
+</resources>

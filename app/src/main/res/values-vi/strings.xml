@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIGHT Multitool</string>
+
+    <!-- Common -->
+    <string name="apply">Áp dụng</string>
+    <string name="reset">Đặt lại</string>
+    <string name="run">Chạy</string>
+    <string name="copy">Sao chép</string>
+    <string name="delete">Xóa</string>
+    <string name="add">Thêm</string>
+    <string name="save">Lưu</string>
+    <string name="refresh">Làm mới</string>
+    <string name="start">Bắt đầu</string>
+    <string name="stop">Dừng</string>
+    <string name="pause">Tạm dừng</string>
+    <string name="resume">Tiếp tục</string>
+    <string name="clear">Xóa sạch</string>
+    <string name="confirm">Xác nhận</string>
+    <string name="cancel">Hủy</string>
+    <string name="close">Đóng</string>
+    <string name="enabled">Đã bật</string>
+    <string name="disabled">Đã tắt</string>
+    <string name="unknown">Không rõ</string>
+    <string name="open_settings">Mở cài đặt</string>
+    <string name="on">Bật</string>
+    <string name="off">Tắt</string>
+    <string name="auto">Tự động</string>
+    <string name="result">Kết quả</string>
+    <string name="copied">Đã sao chép</string>
+    <string name="saved">Đã lưu</string>
+    <string name="search">Tìm kiếm</string>
+    <string name="export">Xuất</string>
+    <string name="open">Mở</string>
+    <string name="read">Đọc</string>
+    <string name="yes">Có</string>
+    <string name="no">Không</string>
+    <string name="none">Không có</string>
+    <string name="remove">Bỏ</string>
+    <string name="ok">OK</string>
+    <string name="failed">Thất bại</string>
+    <string name="loading">Đang tải…</string>
+    <string name="hint_package">com.example.app</string>
+    <string name="label_package">Gói</string>
+    <string name="hint_digits">0</string>
+    <string name="hint_optional">Tùy chọn</string>
+
+    <!-- Tabs -->
+    <string name="tab_command">Lệnh</string>
+    <string name="tab_system">Hệ thống</string>
+    <string name="tab_daily">Hằng ngày</string>
+    <string name="tab_security">Bảo mật</string>
+
+    <!-- Command Center -->
+    <string name="cc_telemetry">Telemetry thiết bị</string>
+    <string name="cc_device">Thiết bị</string>
+    <string name="cc_soc">SoC</string>
+    <string name="cc_battery">Pin</string>
+    <string name="cc_charging">Đang sạc</string>
+    <string name="cc_temp">Nhiệt độ</string>
+    <string name="cc_refresh">Tốc độ làm mới</string>
+    <string name="cc_access">Quyền truy cập</string>
+    <string name="cc_root">Root</string>
+    <string name="cc_adb">ADB</string>
+    <string name="cc_alerts">Cảnh báo thông minh</string>
+    <string name="cc_alert_battery">Pin trên 80% và đang sạc. Rút sạc.</string>
+    <string name="cc_alert_temp">Thiết bị nóng. Hãy để nguội.</string>
+    <string name="cc_alert_none">Không có cảnh báo.</string>
+    <string name="cc_quick">Thao tác nhanh</string>
+    <string name="cc_anim_075">Hoạt ảnh 0,75x</string>
+    <string name="cc_debloat">Gỡ bloatware</string>
+    <string name="cc_clear_cache">Xóa bộ nhớ đệm</string>
+    <string name="cc_reboot">Khởi động lại</string>
+    <string name="cc_reboot_title">Tùy chọn khởi động lại</string>
+    <string name="cc_reboot_normal">Bình thường</string>
+    <string name="cc_reboot_recovery">Recovery</string>
+    <string name="cc_reboot_bootloader">Bootloader</string>
+    <string name="cc_reboot_fastboot">Fastboot</string>
+    <string name="cc_reboot_safe">Chế độ an toàn</string>
+    <string name="cc_reboot_systemui">Khởi động lại SystemUI</string>
+    <string name="cc_profiles">Hồ sơ một chạm</string>
+    <string name="cc_profiles_hint">Chạm để xem lệnh, rồi áp dụng.</string>
+    <string name="profile_stock">Tinh chỉnh nhanh gốc</string>
+    <string name="profile_battery">Tiết kiệm pin tối đa</string>
+    <string name="cc_preview">Xem trước không chạy</string>
+    <string name="cc_dock">Dock cạnh và yêu thích</string>
+    <string name="cc_dock_hint">Chọn tối đa 4 mô-đun.</string>
+    <string name="cc_dock_presets">Bộ đặt sẵn dock</string>
+    <string name="cc_dock_full">Dock đã đầy. Hãy bỏ một mô-đun trước.</string>
+    <string name="preset_daily">Người dùng hằng ngày</string>
+    <string name="preset_advanced">Người dùng nâng cao không root</string>
+    <string name="preset_root">Kỹ sư root và kernel</string>
+    <string name="preset_privacy">Quyền riêng tư và chẩn đoán</string>
+    <string name="module_anim">Tốc độ giao diện</string>
+    <string name="module_debloat">Gỡ bloatware</string>
+    <string name="module_battery">Pin và Doze</string>
+    <string name="module_privacy">Quyền riêng tư và DNS</string>
+    <string name="module_logcat">Logcat</string>
+    <string name="module_flags">Cờ ẩn</string>
+    <string name="module_hardware">Phần cứng</string>
+    <string name="module_root">Root và kernel</string>
+
+    <!-- System tabs -->
+    <string name="sys_workbench">Workbench</string>
+    <string name="sys_hardware">Phần cứng</string>
+    <string name="sys_root">Root và kernel</string>
+    <string name="deck_ui">Giao diện, màn hình và tốc độ</string>
+    <string name="deck_packages">Gói và bloatware</string>
+    <string name="deck_battery">Pin, Doze và AppOps</string>
+    <string name="deck_privacy">Quyền riêng tư, DNS và quyền</string>
+    <string name="deck_diag">Chẩn đoán, logcat và macro</string>
+    <string name="deck_flags">Cờ và menu ẩn</string>
+
+    <!-- Deck 1 -->
+    <string name="d1_scales">Tỷ lệ hoạt ảnh</string>
+    <string name="d1_window">Cửa sổ</string>
+    <string name="d1_transition">Chuyển cảnh</string>
+    <string name="d1_animator">Hiệu ứng</string>
+    <string name="d1_refresh">Tốc độ làm mới (Hz)</string>
+    <string name="d1_min_hz">Hz tối thiểu</string>
+    <string name="d1_max_hz">Hz tối đa</string>
+    <string name="d1_density">Mật độ (DPI)</string>
+    <string name="d1_resolution">Độ phân giải (RxC)</string>
+    <string name="d1_apply_rollback">Áp dụng, hoàn tác sau 15 giây</string>
+    <string name="d1_rollback_hint">Thay đổi sẽ hoàn tác sau 15 giây nếu không xác nhận.</string>
+    <string name="d1_status_icons">Biểu tượng thanh trạng thái màu đen</string>
+    <string name="d1_force_dark">Chế độ tối cưỡng bức</string>
+    <string name="d1_write_settings">Cho phép Write Settings</string>
+
+    <!-- Deck 2 -->
+    <string name="d2_search">Tìm ứng dụng</string>
+    <string name="d2_installed">Ứng dụng đã cài</string>
+    <string name="d2_actions">Thao tác gói</string>
+    <string name="d2_disable">Vô hiệu hóa</string>
+    <string name="d2_uninstall">Gỡ cho người dùng 0</string>
+    <string name="d2_enable">Bật</string>
+    <string name="d2_suspend">Tạm treo</string>
+    <string name="d2_unsuspend">Bỏ treo</string>
+    <string name="d2_compile">Biên dịch hồ sơ speed</string>
+    <string name="d2_extract">Trích xuất APK</string>
+    <string name="d2_clear_cache">Xóa bộ nhớ đệm (root)</string>
+    <string name="d2_presets">Bộ đặt sẵn bloatware OEM</string>
+    <string name="d2_disable_safe">Vô hiệu hóa mọi gói SAFE</string>
+    <string name="d2_no_bloat">Không có danh sách bloatware cho bộ đặt sẵn này.</string>
+    <string name="d2_selected">Đã chọn</string>
+    <string name="d2_confirm_risky">Gói này có cảnh báo rủi ro. Tiếp tục?</string>
+    <string name="risk_safe">AN TOÀN</string>
+    <string name="risk_warn">CẢNH BÁO</string>
+    <string name="risk_critical">NGUY HIỂM</string>
+
+    <!-- Deck 3 -->
+    <string name="d3_doze">Doze</string>
+    <string name="d3_force_idle">Buộc chế độ nhàn rỗi</string>
+    <string name="d3_unforce">Hủy buộc nhàn rỗi</string>
+    <string name="d3_appops">AppOps khóa đánh thức</string>
+    <string name="d3_ignore">Bỏ qua</string>
+    <string name="d3_allow">Cho phép</string>
+    <string name="d3_bucket">Nhóm chờ</string>
+    <string name="d3_bucket_active">Hoạt động</string>
+    <string name="d3_bucket_working">Working set</string>
+    <string name="d3_bucket_frequent">Thường xuyên</string>
+    <string name="d3_bucket_rare">Hiếm</string>
+    <string name="d3_bucket_restricted">Hạn chế</string>
+    <string name="d3_game">Chế độ game</string>
+    <string name="d3_game_perf">Hiệu năng</string>
+    <string name="d3_game_battery">Pin</string>
+    <string name="d3_game_standard">Tiêu chuẩn</string>
+    <string name="d3_cached">Số tiến trình đệm tối đa</string>
+
+    <!-- Deck 4 -->
+    <string name="d4_dns">DNS riêng tư (DoT)</string>
+    <string name="d4_dns_custom">Tên máy chủ tùy chỉnh</string>
+    <string name="d4_scan">Quét nền</string>
+    <string name="d4_disable_wifi_scan">Tắt quét Wi-Fi</string>
+    <string name="d4_disable_ble_scan">Tắt quét BLE</string>
+    <string name="d4_grant">Cấp quyền chạy</string>
+    <string name="d4_restricted">Cài đặt hạn chế</string>
+    <string name="d4_open_app_info">Mở thông tin ứng dụng</string>
+
+    <!-- Deck 5 -->
+    <string name="d5_logcat">Logcat</string>
+    <string name="d5_filter">Bộ lọc</string>
+    <string name="d5_view">Tải nhật ký</string>
+    <string name="d5_export">Xuất nhật ký</string>
+    <string name="d5_dumpsys">Trình phân tích dumpsys</string>
+    <string name="d5_battery_info">Pin</string>
+    <string name="d5_thermal_info">Nhiệt</string>
+    <string name="d5_memory_info">Bộ nhớ</string>
+    <string name="d5_macro">Macro shell (.amtprofile)</string>
+    <string name="d5_run_macro">Chạy macro</string>
+    <string name="d5_save_macro">Lưu macro</string>
+
+    <!-- Deck 6 -->
+    <string name="d6_freeform">Cửa sổ freeform</string>
+    <string name="d6_desktop">Chế độ máy tính để bàn</string>
+    <string name="d6_predictive">Predictive back</string>
+    <string name="d6_tuner">Bộ chỉnh SystemUI</string>
+    <string name="d6_radio">Thông tin radio</string>
+    <string name="d6_gms">GMS DeviceConfig</string>
+    <string name="d6_dial_code">Đã sao chép mã gọi</string>
+
+    <!-- Hardware -->
+    <string name="hw_cpu">CPU và SoC</string>
+    <string name="hw_display">Màn hình và bảng</string>
+    <string name="hw_uniformity">Kiểm tra đồng đều OLED</string>
+    <string name="hw_sensors">Cảm biến</string>
+    <string name="hw_network">Mạng và di động</string>
+    <string name="hw_ping">Kiểm tra ping</string>
+    <string name="hw_perm_audit">Kiểm toán quyền ứng dụng</string>
+    <string name="hw_reference">Tài liệu tham khảo ngoại tuyến</string>
+    <string name="hw_pinout">Sơ đồ chân</string>
+    <string name="hw_wire">Cỡ dây 12V</string>
+    <string name="hw_obd">Mã OBD-II</string>
+    <string name="hw_cores">Nhân</string>
+    <string name="hw_memory">Bộ nhớ</string>
+    <string name="hw_hdr">HDR</string>
+    <string name="hw_wide_color">Dải màu rộng</string>
+    <string name="hw_operator">Nhà mạng</string>
+    <string name="hw_transport">Truyền tải</string>
+    <string name="hw_modes">Chế độ hiển thị</string>
+
+    <!-- Root -->
+    <string name="root_status">Trạng thái root</string>
+    <string name="root_available">Có root</string>
+    <string name="root_missing">Không có root</string>
+    <string name="root_note">Lệnh root cần Magisk, KernelSU hoặc APatch.</string>
+    <string name="root_governor">Governor CPU</string>
+    <string name="root_min_freq">Tần số tối thiểu (kHz)</string>
+    <string name="root_max_freq">Tần số tối đa (kHz)</string>
+    <string name="root_uclamp">uclamp tối đa</string>
+    <string name="root_gpu">GPU devfreq</string>
+    <string name="root_io">Bộ lập lịch I/O</string>
+    <string name="root_swappiness">Swappiness (VM/ZRAM)</string>
+    <string name="root_kcal">KCAL RGB</string>
+    <string name="root_wakelocks">Wake lock</string>
+    <string name="root_modules">Mô-đun kernel</string>
+    <string name="root_boot">Duy trì khi khởi động (BYOF)</string>
+    <string name="root_install_boot">Cài script khởi động</string>
+    <string name="root_remove_boot">Xóa script khởi động</string>
+    <string name="root_path">Đường dẫn</string>
+    <string name="root_value">Giá trị</string>
+
+    <!-- Daily -->
+    <string name="daily_media">Media và liên kết</string>
+    <string name="daily_crypto">Mã hóa và kho</string>
+    <string name="daily_ledger">Sổ và ghi lại</string>
+    <string name="daily_pocket">Công cụ bỏ túi</string>
+
+    <string name="media_cleaner">Dọn media: EXIF và GPS</string>
+    <string name="media_pick">Chọn ảnh</string>
+    <string name="media_strip">Xóa siêu dữ liệu và lưu</string>
+    <string name="media_no_exif">Không có dữ liệu EXIF.</string>
+    <string name="media_meta">Siêu dữ liệu</string>
+
+    <string name="link_cleaner">CleanLink và QR</string>
+    <string name="link_url">URL</string>
+    <string name="link_clean">Làm sạch URL</string>
+    <string name="link_removed">Theo dõi đã xóa</string>
+    <string name="link_make_qr">Tạo QR</string>
+    <string name="link_save_qr">Lưu QR</string>
+
+    <string name="totp_title">TOTP ngoại tuyến (RFC 6238)</string>
+    <string name="totp_add">Thêm tài khoản</string>
+    <string name="totp_label">Nhãn</string>
+    <string name="totp_secret">Secret hoặc URI otpauth://</string>
+
+    <string name="aes_title">Kho AES-256-GCM</string>
+    <string name="aes_text">Văn bản</string>
+    <string name="aes_pass">Cụm mật khẩu</string>
+    <string name="aes_encrypt">Mã hóa</string>
+    <string name="aes_decrypt">Giải mã</string>
+    <string name="aes_file">Tệp</string>
+    <string name="aes_pick_file">Chọn tệp</string>
+    <string name="aes_file_out">Đầu ra</string>
+
+    <string name="scan_title">Quét tài liệu (PDF)</string>
+    <string name="scan_pick">Chọn ảnh</string>
+    <string name="scan_enhance">Tăng cường và lưu PDF</string>
+    <string name="scan_saved">PDF đã lưu</string>
+    <string name="scan_page">Trang</string>
+
+    <string name="ledger_title">Sổ ngoại tuyến</string>
+    <string name="ledger_expense">Chi</string>
+    <string name="ledger_income">Thu</string>
+    <string name="ledger_mileage">Quãng đường (km)</string>
+    <string name="ledger_amount">Số tiền</string>
+    <string name="ledger_note">Ghi chú</string>
+    <string name="ledger_total">Tổng</string>
+    <string name="ledger_add">Thêm mục</string>
+    <string name="ledger_income_total">Tổng thu</string>
+    <string name="ledger_mileage_total">Tổng quãng đường</string>
+
+    <string name="capture_title">Bắt cảnh báo và clip</string>
+    <string name="capture_notif">Lịch sử thông báo</string>
+    <string name="capture_clip">Lịch sử clipboard</string>
+    <string name="capture_enable">Bật quyền truy cập thông báo</string>
+    <string name="capture_empty">Chưa bắt được gì.</string>
+
+    <string name="focus_title">Phiên tập trung</string>
+    <string name="focus_toggle">Bắt đầu hoặc dừng</string>
+    <string name="focus_elapsed">Đã trôi qua</string>
+
+    <string name="pocket_interval">Interval và tập luyện</string>
+    <string name="pocket_work">Bài tập (giây)</string>
+    <string name="pocket_rest">Nghỉ (giây)</string>
+    <string name="pocket_rounds">Hiệp</string>
+    <string name="pocket_fasting">Đồng hồ nhịn ăn</string>
+    <string name="pocket_stopwatch">Đồng hồ bấm giây</string>
+    <string name="pocket_lap">Vòng</string>
+    <string name="pocket_compass">La bàn</string>
+    <string name="pocket_level">Ống thăng bằng</string>
+    <string name="pocket_db">Máy đo âm thanh (dB)</string>
+    <string name="pocket_convert">Chuyển đổi đơn vị</string>
+    <string name="pocket_flash">Đèn pin và đèn</string>
+    <string name="pocket_torch">Đèn pin</string>
+    <string name="pocket_screen_white">Đèn trắng</string>
+    <string name="pocket_screen_red">Đèn đỏ</string>
+    <string name="pocket_sos">Nháy SOS</string>
+    <string name="pocket_azimuth">Phương vị</string>
+    <string name="pocket_value">Giá trị</string>
+    <string name="pocket_round">Hiệp</string>
+    <string name="pocket_session">Phiên</string>
+    <string name="cat_length">Chiều dài</string>
+    <string name="cat_weight">Khối lượng</string>
+    <string name="cat_temp">Nhiệt độ</string>
+    <string name="cat_volume">Thể tích</string>
+    <string name="cat_speed">Tốc độ</string>
+
+    <!-- Security -->
+    <string name="sec_theme">Chủ đề tắc kè hoa</string>
+    <string name="theme_oled">OLED Stealth (đen tuyệt đối)</string>
+    <string name="theme_material">Material You (động)</string>
+    <string name="theme_mono">Graphene đơn sắc</string>
+    <string name="sec_lock">Khóa ứng dụng</string>
+    <string name="sec_pin">PIN</string>
+    <string name="sec_pin_confirm">Xác nhận PIN</string>
+    <string name="sec_set_pin">Đặt PIN</string>
+    <string name="sec_clear_pin">Xóa PIN</string>
+    <string name="sec_lock_on">Đã bật khóa</string>
+    <string name="sec_lock_off">Đã tắt khóa</string>
+    <string name="sec_duress">PIN cưỡng bức (xóa dữ liệu)</string>
+    <string name="sec_set_duress">Đặt PIN cưỡng bức</string>
+    <string name="sec_biometric">Mở khóa bằng sinh trắc học</string>
+    <string name="sec_biometric_unavailable">Sinh trắc học không khả dụng</string>
+    <string name="sec_timeout">Thời gian khóa</string>
+    <string name="sec_timeout_0">Ngay lập tức</string>
+    <string name="sec_timeout_1">1 phút</string>
+    <string name="sec_timeout_2">5 phút</string>
+    <string name="sec_unlock">Mở khóa</string>
+    <string name="sec_wrong_pin">Sai PIN</string>
+    <string name="sec_pin_mismatch">PIN không khớp</string>
+    <string name="sec_fill_pin">Nhập PIN ít nhất 4 số</string>
+    <string name="sec_biometric_unlock">Dùng sinh trắc học</string>
+    <string name="sec_biometric_title">Mở khóa LIGHT Multitool</string>
+    <string name="sec_use_pin">Dùng PIN</string>
+    <string name="sec_display">Hiển thị và quyền riêng tư</string>
+    <string name="sec_compact">Mật độ gọn (kỹ sư)</string>
+    <string name="sec_demo">Chế độ demo (ẩn định danh)</string>
+    <string name="sec_secure_lock">Màn hình khóa an toàn (không chụp màn hình)</string>
+    <string name="sec_usb">Cảnh báo xâm nhập USB</string>
+    <string name="sec_usb_connected">Đã kết nối thiết bị USB</string>
+    <string name="sec_usb_none">Không có thiết bị USB</string>
+    <string name="sec_usb_alert">Thiết bị USB được cắm trong phiên hoạt động</string>
+    <string name="sec_signature">SHA-256 chứng chỉ ký APK</string>
+    <string name="sec_panic">Xóa khẩn cấp</string>
+    <string name="sec_panic_desc">Xóa mọi dữ liệu ứng dụng, cơ sở dữ liệu và tệp riêng tư.</string>
+    <string name="sec_panic_confirm">Xóa toàn bộ dữ liệu?</string>
+    <string name="sec_wiped">Đã xóa toàn bộ dữ liệu</string>
+</resources>

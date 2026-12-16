@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIGHT Multitool</string>
+
+    <!-- Common -->
+    <string name="apply">Aplicar</string>
+    <string name="reset">Restablecer</string>
+    <string name="run">Ejecutar</string>
+    <string name="copy">Copiar</string>
+    <string name="delete">Eliminar</string>
+    <string name="add">Añadir</string>
+    <string name="save">Guardar</string>
+    <string name="refresh">Actualizar</string>
+    <string name="start">Iniciar</string>
+    <string name="stop">Detener</string>
+    <string name="pause">Pausar</string>
+    <string name="resume">Reanudar</string>
+    <string name="clear">Borrar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="close">Cerrar</string>
+    <string name="enabled">Activado</string>
+    <string name="disabled">Desactivado</string>
+    <string name="unknown">Desconocido</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <string name="on">Encendido</string>
+    <string name="off">Apagado</string>
+    <string name="auto">Automático</string>
+    <string name="result">Resultado</string>
+    <string name="copied">Copiado</string>
+    <string name="saved">Guardado</string>
+    <string name="search">Buscar</string>
+    <string name="export">Exportar</string>
+    <string name="open">Abrir</string>
+    <string name="read">Leer</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="none">Ninguno</string>
+    <string name="remove">Quitar</string>
+    <string name="ok">OK</string>
+    <string name="failed">Error</string>
+    <string name="loading">Cargando…</string>
+    <string name="hint_package">com.example.app</string>
+    <string name="label_package">Paquete</string>
+    <string name="hint_digits">0</string>
+    <string name="hint_optional">Opcional</string>
+
+    <!-- Tabs -->
+    <string name="tab_command">Comando</string>
+    <string name="tab_system">Sistema</string>
+    <string name="tab_daily">Diario</string>
+    <string name="tab_security">Seguridad</string>
+
+    <!-- Command Center -->
+    <string name="cc_telemetry">Telemetría del dispositivo</string>
+    <string name="cc_device">Dispositivo</string>
+    <string name="cc_soc">SoC</string>
+    <string name="cc_battery">Batería</string>
+    <string name="cc_charging">Cargando</string>
+    <string name="cc_temp">Temperatura</string>
+    <string name="cc_refresh">Tasa de refresco</string>
+    <string name="cc_access">Acceso</string>
+    <string name="cc_root">Root</string>
+    <string name="cc_adb">ADB</string>
+    <string name="cc_alerts">Alertas inteligentes</string>
+    <string name="cc_alert_battery">La batería supera el 80% y está cargando. Desenchufe el cargador.</string>
+    <string name="cc_alert_temp">El dispositivo está caliente. Déjelo enfriar.</string>
+    <string name="cc_alert_none">Sin alertas.</string>
+    <string name="cc_quick">Acciones rápidas</string>
+    <string name="cc_anim_075">Animación 0,75x</string>
+    <string name="cc_debloat">Quitar bloatware</string>
+    <string name="cc_clear_cache">Borrar caché</string>
+    <string name="cc_reboot">Reiniciar</string>
+    <string name="cc_reboot_title">Opciones de reinicio</string>
+    <string name="cc_reboot_normal">Normal</string>
+    <string name="cc_reboot_recovery">Recovery</string>
+    <string name="cc_reboot_bootloader">Bootloader</string>
+    <string name="cc_reboot_fastboot">Fastboot</string>
+    <string name="cc_reboot_safe">Modo seguro</string>
+    <string name="cc_reboot_systemui">Reiniciar SystemUI</string>
+    <string name="cc_profiles">Perfiles de un toque</string>
+    <string name="cc_profiles_hint">Toque para ver los comandos y luego aplique.</string>
+    <string name="profile_stock">Ajuste rápido de fábrica</string>
+    <string name="profile_battery">Máximo ahorro de batería</string>
+    <string name="cc_preview">Vista previa en seco</string>
+    <string name="cc_dock">Muelle lateral y favoritos</string>
+    <string name="cc_dock_hint">Elija hasta 4 módulos.</string>
+    <string name="cc_dock_presets">Presets del muelle</string>
+    <string name="cc_dock_full">El muelle está lleno. Quite un módulo primero.</string>
+    <string name="preset_daily">Usuario diario</string>
+    <string name="preset_advanced">Usuario avanzado sin root</string>
+    <string name="preset_root">Ingeniero de root y kernel</string>
+    <string name="preset_privacy">Privacidad y diagnóstico</string>
+    <string name="module_anim">Velocidad de UI</string>
+    <string name="module_debloat">Quitar bloatware</string>
+    <string name="module_battery">Batería y Doze</string>
+    <string name="module_privacy">Privacidad y DNS</string>
+    <string name="module_logcat">Logcat</string>
+    <string name="module_flags">Ajustes ocultos</string>
+    <string name="module_hardware">Hardware</string>
+    <string name="module_root">Root y kernel</string>
+
+    <!-- System tabs -->
+    <string name="sys_workbench">Workbench</string>
+    <string name="sys_hardware">Hardware</string>
+    <string name="sys_root">Root y kernel</string>
+    <string name="deck_ui">UI, pantalla y velocidad</string>
+    <string name="deck_packages">Paquetes y bloatware</string>
+    <string name="deck_battery">Batería, Doze y AppOps</string>
+    <string name="deck_privacy">Privacidad, DNS y permisos</string>
+    <string name="deck_diag">Diagnóstico, logcat y macros</string>
+    <string name="deck_flags">Ajustes y menús ocultos</string>
+
+    <!-- Deck 1 -->
+    <string name="d1_scales">Escalas de animación</string>
+    <string name="d1_window">Ventana</string>
+    <string name="d1_transition">Transición</string>
+    <string name="d1_animator">Animador</string>
+    <string name="d1_refresh">Tasa de refresco (Hz)</string>
+    <string name="d1_min_hz">Hz mín.</string>
+    <string name="d1_max_hz">Hz máx.</string>
+    <string name="d1_density">Densidad (DPI)</string>
+    <string name="d1_resolution">Resolución (AnxAl)</string>
+    <string name="d1_apply_rollback">Aplicar con reversión de 15 s</string>
+    <string name="d1_rollback_hint">Los cambios se revierten a los 15 segundos si no confirma.</string>
+    <string name="d1_status_icons">Iconos negros de la barra de estado</string>
+    <string name="d1_force_dark">Modo oscuro forzado</string>
+    <string name="d1_write_settings">Permitir Write Settings</string>
+
+    <!-- Deck 2 -->
+    <string name="d2_search">Buscar apps</string>
+    <string name="d2_installed">Apps instaladas</string>
+    <string name="d2_actions">Acciones de paquete</string>
+    <string name="d2_disable">Desactivar</string>
+    <string name="d2_uninstall">Desinstalar para usuario 0</string>
+    <string name="d2_enable">Activar</string>
+    <string name="d2_suspend">Suspender</string>
+    <string name="d2_unsuspend">Reanudar</string>
+    <string name="d2_compile">Compilar perfil speed</string>
+    <string name="d2_extract">Extraer APK</string>
+    <string name="d2_clear_cache">Borrar caché (root)</string>
+    <string name="d2_presets">Presets de bloatware OEM</string>
+    <string name="d2_disable_safe">Desactivar todos los paquetes SAFE</string>
+    <string name="d2_no_bloat">No hay lista de bloatware para este preset.</string>
+    <string name="d2_selected">Seleccionado</string>
+    <string name="d2_confirm_risky">Este paquete tiene una advertencia de riesgo. ¿Continuar?</string>
+    <string name="risk_safe">SEGURO</string>
+    <string name="risk_warn">AVISO</string>
+    <string name="risk_critical">CRÍTICO</string>
+
+    <!-- Deck 3 -->
+    <string name="d3_doze">Doze</string>
+    <string name="d3_force_idle">Forzar inactivo</string>
+    <string name="d3_unforce">Cancelar inactivo forzado</string>
+    <string name="d3_appops">AppOps de wake lock</string>
+    <string name="d3_ignore">Ignorar</string>
+    <string name="d3_allow">Permitir</string>
+    <string name="d3_bucket">Grupo de espera</string>
+    <string name="d3_bucket_active">Activo</string>
+    <string name="d3_bucket_working">Working set</string>
+    <string name="d3_bucket_frequent">Frecuente</string>
+    <string name="d3_bucket_rare">Raro</string>
+    <string name="d3_bucket_restricted">Restringido</string>
+    <string name="d3_game">Modo juego</string>
+    <string name="d3_game_perf">Rendimiento</string>
+    <string name="d3_game_battery">Batería</string>
+    <string name="d3_game_standard">Estándar</string>
+    <string name="d3_cached">Máx. procesos en caché</string>
+
+    <!-- Deck 4 -->
+    <string name="d4_dns">DNS privado (DoT)</string>
+    <string name="d4_dns_custom">Nombre de host personalizado</string>
+    <string name="d4_scan">Escaneos en segundo plano</string>
+    <string name="d4_disable_wifi_scan">Desactivar escaneo Wi-Fi</string>
+    <string name="d4_disable_ble_scan">Desactivar escaneo BLE</string>
+    <string name="d4_grant">Conceder permiso de ejecución</string>
+    <string name="d4_restricted">Ajustes restringidos</string>
+    <string name="d4_open_app_info">Abrir info de la app</string>
+
+    <!-- Deck 5 -->
+    <string name="d5_logcat">Logcat</string>
+    <string name="d5_filter">Filtro</string>
+    <string name="d5_view">Cargar registros</string>
+    <string name="d5_export">Exportar registros</string>
+    <string name="d5_dumpsys">Analizador de dumpsys</string>
+    <string name="d5_battery_info">Batería</string>
+    <string name="d5_thermal_info">Térmico</string>
+    <string name="d5_memory_info">Memoria</string>
+    <string name="d5_macro">Macro de shell (.amtprofile)</string>
+    <string name="d5_run_macro">Ejecutar macro</string>
+    <string name="d5_save_macro">Guardar macro</string>
+
+    <!-- Deck 6 -->
+    <string name="d6_freeform">Ventanas freeform</string>
+    <string name="d6_desktop">Modo escritorio</string>
+    <string name="d6_predictive">Predictive back</string>
+    <string name="d6_tuner">Ajustador de SystemUI</string>
+    <string name="d6_radio">Info de radio</string>
+    <string name="d6_gms">GMS DeviceConfig</string>
+    <string name="d6_dial_code">Código de marcado copiado</string>
+
+    <!-- Hardware -->
+    <string name="hw_cpu">CPU y SoC</string>
+    <string name="hw_display">Pantalla y panel</string>
+    <string name="hw_uniformity">Prueba de uniformidad OLED</string>
+    <string name="hw_sensors">Sensores</string>
+    <string name="hw_network">Red y celular</string>
+    <string name="hw_ping">Prueba de ping</string>
+    <string name="hw_perm_audit">Auditor de permisos de apps</string>
+    <string name="hw_reference">Referencia de campo sin conexión</string>
+    <string name="hw_pinout">Pinout</string>
+    <string name="hw_wire">Calibre de cable 12V</string>
+    <string name="hw_obd">Códigos OBD-II</string>
+    <string name="hw_cores">Núcleos</string>
+    <string name="hw_memory">Memoria</string>
+    <string name="hw_hdr">HDR</string>
+    <string name="hw_wide_color">Gama de color amplia</string>
+    <string name="hw_operator">Operador</string>
+    <string name="hw_transport">Transporte</string>
+    <string name="hw_modes">Modos de pantalla</string>
+
+    <!-- Root -->
+    <string name="root_status">Estado de root</string>
+    <string name="root_available">Root disponible</string>
+    <string name="root_missing">Root no disponible</string>
+    <string name="root_note">Los comandos root necesitan Magisk, KernelSU o APatch.</string>
+    <string name="root_governor">Gobernador de CPU</string>
+    <string name="root_min_freq">Frecuencia mín. (kHz)</string>
+    <string name="root_max_freq">Frecuencia máx. (kHz)</string>
+    <string name="root_uclamp">uclamp máx.</string>
+    <string name="root_gpu">GPU devfreq</string>
+    <string name="root_io">Planificador de E/S</string>
+    <string name="root_swappiness">Swappiness (VM/ZRAM)</string>
+    <string name="root_kcal">KCAL RGB</string>
+    <string name="root_wakelocks">Wake locks</string>
+    <string name="root_modules">Módulos del kernel</string>
+    <string name="root_boot">Persistencia de arranque (BYOF)</string>
+    <string name="root_install_boot">Instalar script de arranque</string>
+    <string name="root_remove_boot">Quitar script de arranque</string>
+    <string name="root_path">Ruta</string>
+    <string name="root_value">Valor</string>
+
+    <!-- Daily -->
+    <string name="daily_media">Medios y enlaces</string>
+    <string name="daily_crypto">Cripto y bóveda</string>
+    <string name="daily_ledger">Libro y captura</string>
+    <string name="daily_pocket">Herramientas de bolsillo</string>
+
+    <string name="media_cleaner">Limpiador de medios: EXIF y GPS</string>
+    <string name="media_pick">Elegir foto</string>
+    <string name="media_strip">Quitar metadatos y guardar</string>
+    <string name="media_no_exif">No se encontraron datos EXIF.</string>
+    <string name="media_meta">Metadatos</string>
+
+    <string name="link_cleaner">CleanLink y QR</string>
+    <string name="link_url">URL</string>
+    <string name="link_clean">Limpiar URL</string>
+    <string name="link_removed">Rastreadores eliminados</string>
+    <string name="link_make_qr">Crear QR</string>
+    <string name="link_save_qr">Guardar QR</string>
+
+    <string name="totp_title">TOTP sin conexión (RFC 6238)</string>
+    <string name="totp_add">Añadir cuenta</string>
+    <string name="totp_label">Etiqueta</string>
+    <string name="totp_secret">Secreto o URI otpauth://</string>
+
+    <string name="aes_title">Bóveda AES-256-GCM</string>
+    <string name="aes_text">Texto</string>
+    <string name="aes_pass">Frase de paso</string>
+    <string name="aes_encrypt">Cifrar</string>
+    <string name="aes_decrypt">Descifrar</string>
+    <string name="aes_file">Archivo</string>
+    <string name="aes_pick_file">Elegir archivo</string>
+    <string name="aes_file_out">Salida</string>
+
+    <string name="scan_title">Escáner de documentos (PDF)</string>
+    <string name="scan_pick">Elegir imagen</string>
+    <string name="scan_enhance">Mejorar y guardar PDF</string>
+    <string name="scan_saved">PDF guardados</string>
+    <string name="scan_page">Página</string>
+
+    <string name="ledger_title">Libro sin conexión</string>
+    <string name="ledger_expense">Gasto</string>
+    <string name="ledger_income">Ingreso</string>
+    <string name="ledger_mileage">Kilometraje (km)</string>
+    <string name="ledger_amount">Importe</string>
+    <string name="ledger_note">Nota</string>
+    <string name="ledger_total">Total</string>
+    <string name="ledger_add">Añadir entrada</string>
+    <string name="ledger_income_total">Total de ingresos</string>
+    <string name="ledger_mileage_total">Distancia total</string>
+
+    <string name="capture_title">Captura de alertas y portapapeles</string>
+    <string name="capture_notif">Historial de notificaciones</string>
+    <string name="capture_clip">Historial del portapapeles</string>
+    <string name="capture_enable">Activar acceso a notificaciones</string>
+    <string name="capture_empty">Nada capturado aún.</string>
+
+    <string name="focus_title">Sesión de enfoque</string>
+    <string name="focus_toggle">Iniciar o detener</string>
+    <string name="focus_elapsed">Transcurrido</string>
+
+    <string name="pocket_interval">Intervalos y entrenamiento</string>
+    <string name="pocket_work">Trabajo (s)</string>
+    <string name="pocket_rest">Descanso (s)</string>
+    <string name="pocket_rounds">Rondas</string>
+    <string name="pocket_fasting">Temporizador de ayuno</string>
+    <string name="pocket_stopwatch">Cronómetro</string>
+    <string name="pocket_lap">Vuelta</string>
+    <string name="pocket_compass">Brújula</string>
+    <string name="pocket_level">Nivel de burbuja</string>
+    <string name="pocket_db">Sonómetro (dB)</string>
+    <string name="pocket_convert">Convertidor de unidades</string>
+    <string name="pocket_flash">Linterna y luz</string>
+    <string name="pocket_torch">Linterna</string>
+    <string name="pocket_screen_white">Luz blanca</string>
+    <string name="pocket_screen_red">Luz roja</string>
+    <string name="pocket_sos">Estroboscopio SOS</string>
+    <string name="pocket_azimuth">Azimut</string>
+    <string name="pocket_value">Valor</string>
+    <string name="pocket_round">Ronda</string>
+    <string name="pocket_session">Sesión</string>
+    <string name="cat_length">Longitud</string>
+    <string name="cat_weight">Peso</string>
+    <string name="cat_temp">Temperatura</string>
+    <string name="cat_volume">Volumen</string>
+    <string name="cat_speed">Velocidad</string>
+
+    <!-- Security -->
+    <string name="sec_theme">Tema camaleón</string>
+    <string name="theme_oled">OLED Stealth (negro puro)</string>
+    <string name="theme_material">Material You (dinámico)</string>
+    <string name="theme_mono">Graphene monocromo</string>
+    <string name="sec_lock">Bloqueo de app</string>
+    <string name="sec_pin">PIN</string>
+    <string name="sec_pin_confirm">Confirmar PIN</string>
+    <string name="sec_set_pin">Establecer PIN</string>
+    <string name="sec_clear_pin">Quitar PIN</string>
+    <string name="sec_lock_on">Bloqueo activado</string>
+    <string name="sec_lock_off">Bloqueo desactivado</string>
+    <string name="sec_duress">PIN de coacción (borra datos)</string>
+    <string name="sec_set_duress">Establecer PIN de coacción</string>
+    <string name="sec_biometric">Desbloquear con biometría</string>
+    <string name="sec_biometric_unavailable">Biometría no disponible</string>
+    <string name="sec_timeout">Tiempo de bloqueo</string>
+    <string name="sec_timeout_0">Inmediato</string>
+    <string name="sec_timeout_1">1 minuto</string>
+    <string name="sec_timeout_2">5 minutos</string>
+    <string name="sec_unlock">Desbloquear</string>
+    <string name="sec_wrong_pin">PIN incorrecto</string>
+    <string name="sec_pin_mismatch">Los PIN no coinciden</string>
+    <string name="sec_fill_pin">Introduzca un PIN de al menos 4 dígitos</string>
+    <string name="sec_biometric_unlock">Usar biometría</string>
+    <string name="sec_biometric_title">Desbloquear LIGHT Multitool</string>
+    <string name="sec_use_pin">Usar PIN</string>
+    <string name="sec_display">Pantalla y privacidad</string>
+    <string name="sec_compact">Densidad compacta (ingeniero)</string>
+    <string name="sec_demo">Modo demo (ocultar identificadores)</string>
+    <string name="sec_secure_lock">Pantalla de bloqueo segura (sin capturas)</string>
+    <string name="sec_usb">Alerta de intrusión USB</string>
+    <string name="sec_usb_connected">Dispositivo USB conectado</string>
+    <string name="sec_usb_none">Sin dispositivo USB</string>
+    <string name="sec_usb_alert">Dispositivo USB conectado durante la sesión activa</string>
+    <string name="sec_signature">SHA-256 del certificado de firma APK</string>
+    <string name="sec_panic">Borrado de pánico</string>
+    <string name="sec_panic_desc">Borra todos los datos de la app, bases de datos y archivos privados.</string>
+    <string name="sec_panic_confirm">¿Borrar todos los datos?</string>
+    <string name="sec_wiped">Todos los datos borrados</string>
+</resources>

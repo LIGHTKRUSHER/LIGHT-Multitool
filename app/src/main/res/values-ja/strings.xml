@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIGHT Multitool</string>
+
+    <!-- Common -->
+    <string name="apply">適用</string>
+    <string name="reset">リセット</string>
+    <string name="run">実行</string>
+    <string name="copy">コピー</string>
+    <string name="delete">削除</string>
+    <string name="add">追加</string>
+    <string name="save">保存</string>
+    <string name="refresh">更新</string>
+    <string name="start">開始</string>
+    <string name="stop">停止</string>
+    <string name="pause">一時停止</string>
+    <string name="resume">再開</string>
+    <string name="clear">消去</string>
+    <string name="confirm">確認</string>
+    <string name="cancel">キャンセル</string>
+    <string name="close">閉じる</string>
+    <string name="enabled">有効</string>
+    <string name="disabled">無効</string>
+    <string name="unknown">不明</string>
+    <string name="open_settings">設定を開く</string>
+    <string name="on">オン</string>
+    <string name="off">オフ</string>
+    <string name="auto">自動</string>
+    <string name="result">結果</string>
+    <string name="copied">コピーしました</string>
+    <string name="saved">保存しました</string>
+    <string name="search">検索</string>
+    <string name="export">エクスポート</string>
+    <string name="open">開く</string>
+    <string name="read">読取</string>
+    <string name="yes">はい</string>
+    <string name="no">いいえ</string>
+    <string name="none">なし</string>
+    <string name="remove">削除</string>
+    <string name="ok">OK</string>
+    <string name="failed">失敗</string>
+    <string name="loading">読み込み中…</string>
+    <string name="hint_package">com.example.app</string>
+    <string name="label_package">パッケージ</string>
+    <string name="hint_digits">0</string>
+    <string name="hint_optional">任意</string>
+
+    <!-- Tabs -->
+    <string name="tab_command">コマンド</string>
+    <string name="tab_system">システム</string>
+    <string name="tab_daily">デイリー</string>
+    <string name="tab_security">セキュリティ</string>
+
+    <!-- Command Center -->
+    <string name="cc_telemetry">端末テレメトリ</string>
+    <string name="cc_device">端末</string>
+    <string name="cc_soc">SoC</string>
+    <string name="cc_battery">バッテリー</string>
+    <string name="cc_charging">充電中</string>
+    <string name="cc_temp">温度</string>
+    <string name="cc_refresh">リフレッシュレート</string>
+    <string name="cc_access">アクセス</string>
+    <string name="cc_root">Root</string>
+    <string name="cc_adb">ADB</string>
+    <string name="cc_alerts">スマート通知</string>
+    <string name="cc_alert_battery">バッテリーが80%を超え、充電中です。充電器を抜いてください。</string>
+    <string name="cc_alert_temp">端末が高温です。冷却してください。</string>
+    <string name="cc_alert_none">通知はありません。</string>
+    <string name="cc_quick">クイック操作</string>
+    <string name="cc_anim_075">アニメーション 0.75倍</string>
+    <string name="cc_debloat">ブロート除去</string>
+    <string name="cc_clear_cache">キャッシュ消去</string>
+    <string name="cc_reboot">再起動</string>
+    <string name="cc_reboot_title">再起動オプション</string>
+    <string name="cc_reboot_normal">通常</string>
+    <string name="cc_reboot_recovery">リカバリ</string>
+    <string name="cc_reboot_bootloader">ブートローダー</string>
+    <string name="cc_reboot_fastboot">Fastboot</string>
+    <string name="cc_reboot_safe">セーフモード</string>
+    <string name="cc_reboot_systemui">SystemUI 再起動</string>
+    <string name="cc_profiles">ワンタッチプロファイル</string>
+    <string name="cc_profiles_hint">タップしてコマンドを確認し、適用します。</string>
+    <string name="profile_stock">標準クイック調整</string>
+    <string name="profile_battery">最大バッテリー節約</string>
+    <string name="cc_preview">ドライラン確認</string>
+    <string name="cc_dock">エッジドックとお気に入り</string>
+    <string name="cc_dock_hint">最大4つのモジュールを選択。</string>
+    <string name="cc_dock_presets">ドックプリセット</string>
+    <string name="cc_dock_full">ドックが満杯です。先に1つ外してください。</string>
+    <string name="preset_daily">毎日のユーザー</string>
+    <string name="preset_advanced">上級ユーザー（Rootなし）</string>
+    <string name="preset_root">Root・カーネル技術者</string>
+    <string name="preset_privacy">プライバシーと診断</string>
+    <string name="module_anim">UI 速度</string>
+    <string name="module_debloat">ブロート除去</string>
+    <string name="module_battery">バッテリーと Doze</string>
+    <string name="module_privacy">プライバシーと DNS</string>
+    <string name="module_logcat">Logcat</string>
+    <string name="module_flags">隠しフラグ</string>
+    <string name="module_hardware">ハードウェア</string>
+    <string name="module_root">Root とカーネル</string>
+
+    <!-- System tabs -->
+    <string name="sys_workbench">ワークベンチ</string>
+    <string name="sys_hardware">ハードウェア</string>
+    <string name="sys_root">Root とカーネル</string>
+    <string name="deck_ui">UI・表示・速度</string>
+    <string name="deck_packages">パッケージとブロート</string>
+    <string name="deck_battery">バッテリー・Doze・AppOps</string>
+    <string name="deck_privacy">プライバシー・DNS・権限</string>
+    <string name="deck_diag">診断・logcat・マクロ</string>
+    <string name="deck_flags">隠しフラグとメニュー</string>
+
+    <!-- Deck 1 -->
+    <string name="d1_scales">アニメーション倍率</string>
+    <string name="d1_window">ウィンドウ</string>
+    <string name="d1_transition">トランジション</string>
+    <string name="d1_animator">アニメータ</string>
+    <string name="d1_refresh">リフレッシュレート (Hz)</string>
+    <string name="d1_min_hz">最小 Hz</string>
+    <string name="d1_max_hz">最大 Hz</string>
+    <string name="d1_density">密度 (DPI)</string>
+    <string name="d1_resolution">解像度 (幅x高さ)</string>
+    <string name="d1_apply_rollback">適用（15秒でロールバック）</string>
+    <string name="d1_rollback_hint">確認しない場合、15秒後に元に戻ります。</string>
+    <string name="d1_status_icons">ステータスバーの黒アイコン</string>
+    <string name="d1_force_dark">強制ダークモード</string>
+    <string name="d1_write_settings">Write Settings を許可</string>
+
+    <!-- Deck 2 -->
+    <string name="d2_search">アプリを検索</string>
+    <string name="d2_installed">インストール済みアプリ</string>
+    <string name="d2_actions">パッケージ操作</string>
+    <string name="d2_disable">無効化</string>
+    <string name="d2_uninstall">ユーザー0から削除</string>
+    <string name="d2_enable">有効化</string>
+    <string name="d2_suspend">一時停止</string>
+    <string name="d2_unsuspend">再開</string>
+    <string name="d2_compile">speed プロファイルでコンパイル</string>
+    <string name="d2_extract">APK を抽出</string>
+    <string name="d2_clear_cache">キャッシュ消去 (root)</string>
+    <string name="d2_presets">OEM ブロートプリセット</string>
+    <string name="d2_disable_safe">SAFE パッケージをすべて無効化</string>
+    <string name="d2_no_bloat">このプリセットにブロート一覧はありません。</string>
+    <string name="d2_selected">選択中</string>
+    <string name="d2_confirm_risky">このパッケージにはリスク警告があります。続けますか？</string>
+    <string name="risk_safe">安全</string>
+    <string name="risk_warn">注意</string>
+    <string name="risk_critical">重大</string>
+
+    <!-- Deck 3 -->
+    <string name="d3_doze">Doze</string>
+    <string name="d3_force_idle">強制アイドル</string>
+    <string name="d3_unforce">強制アイドル解除</string>
+    <string name="d3_appops">Wake lock AppOps</string>
+    <string name="d3_ignore">無視</string>
+    <string name="d3_allow">許可</string>
+    <string name="d3_bucket">スタンバイバケット</string>
+    <string name="d3_bucket_active">アクティブ</string>
+    <string name="d3_bucket_working">ワーキングセット</string>
+    <string name="d3_bucket_frequent">頻繁</string>
+    <string name="d3_bucket_rare">まれ</string>
+    <string name="d3_bucket_restricted">制限</string>
+    <string name="d3_game">ゲームモード</string>
+    <string name="d3_game_perf">パフォーマンス</string>
+    <string name="d3_game_battery">バッテリー</string>
+    <string name="d3_game_standard">標準</string>
+    <string name="d3_cached">キャッシュプロセス上限</string>
+
+    <!-- Deck 4 -->
+    <string name="d4_dns">プライベート DNS (DoT)</string>
+    <string name="d4_dns_custom">カスタムホスト名</string>
+    <string name="d4_scan">バックグラウンドスキャン</string>
+    <string name="d4_disable_wifi_scan">Wi-Fi スキャンを無効化</string>
+    <string name="d4_disable_ble_scan">BLE スキャンを無効化</string>
+    <string name="d4_grant">実行時権限を付与</string>
+    <string name="d4_restricted">制限付き設定</string>
+    <string name="d4_open_app_info">アプリ情報を開く</string>
+
+    <!-- Deck 5 -->
+    <string name="d5_logcat">Logcat</string>
+    <string name="d5_filter">フィルタ</string>
+    <string name="d5_view">ログを読み込む</string>
+    <string name="d5_export">ログをエクスポート</string>
+    <string name="d5_dumpsys">Dumpsys パーサー</string>
+    <string name="d5_battery_info">バッテリー</string>
+    <string name="d5_thermal_info">サーマル</string>
+    <string name="d5_memory_info">メモリ</string>
+    <string name="d5_macro">シェルマクロ (.amtprofile)</string>
+    <string name="d5_run_macro">マクロを実行</string>
+    <string name="d5_save_macro">マクロを保存</string>
+
+    <!-- Deck 6 -->
+    <string name="d6_freeform">フリーフォームウィンドウ</string>
+    <string name="d6_desktop">デスクトップモード</string>
+    <string name="d6_predictive">予測型戻る</string>
+    <string name="d6_tuner">SystemUI チューナー</string>
+    <string name="d6_radio">無線情報</string>
+    <string name="d6_gms">GMS DeviceConfig</string>
+    <string name="d6_dial_code">ダイヤルコードをコピー</string>
+
+    <!-- Hardware -->
+    <string name="hw_cpu">CPU と SoC</string>
+    <string name="hw_display">ディスプレイとパネル</string>
+    <string name="hw_uniformity">OLED 均一性テスト</string>
+    <string name="hw_sensors">センサー</string>
+    <string name="hw_network">ネットワークとモバイル</string>
+    <string name="hw_ping">Ping テスト</string>
+    <string name="hw_perm_audit">アプリ権限監査</string>
+    <string name="hw_reference">オフライン現場リファレンス</string>
+    <string name="hw_pinout">ピン配置</string>
+    <string name="hw_wire">12V 電線サイズ</string>
+    <string name="hw_obd">OBD-II コード</string>
+    <string name="hw_cores">コア</string>
+    <string name="hw_memory">メモリ</string>
+    <string name="hw_hdr">HDR</string>
+    <string name="hw_wide_color">広色域</string>
+    <string name="hw_operator">通信事業者</string>
+    <string name="hw_transport">トランスポート</string>
+    <string name="hw_modes">表示モード</string>
+
+    <!-- Root -->
+    <string name="root_status">Root 状態</string>
+    <string name="root_available">Root が利用可能</string>
+    <string name="root_missing">Root が利用不可</string>
+    <string name="root_note">Root コマンドには Magisk、KernelSU、APatch が必要です。</string>
+    <string name="root_governor">CPU ガバナー</string>
+    <string name="root_min_freq">最小周波数 (kHz)</string>
+    <string name="root_max_freq">最大周波数 (kHz)</string>
+    <string name="root_uclamp">uclamp 最大</string>
+    <string name="root_gpu">GPU devfreq</string>
+    <string name="root_io">I/O スケジューラ</string>
+    <string name="root_swappiness">Swappiness (VM/ZRAM)</string>
+    <string name="root_kcal">KCAL RGB</string>
+    <string name="root_wakelocks">Wake lock</string>
+    <string name="root_modules">カーネルモジュール</string>
+    <string name="root_boot">起動の永続化 (BYOF)</string>
+    <string name="root_install_boot">起動スクリプトをインストール</string>
+    <string name="root_remove_boot">起動スクリプトを削除</string>
+    <string name="root_path">パス</string>
+    <string name="root_value">値</string>
+
+    <!-- Daily -->
+    <string name="daily_media">メディアとリンク</string>
+    <string name="daily_crypto">暗号と保管庫</string>
+    <string name="daily_ledger">家計簿とキャプチャ</string>
+    <string name="daily_pocket">ポケットツール</string>
+
+    <string name="media_cleaner">メディアクリーナー: EXIF と GPS</string>
+    <string name="media_pick">写真を選択</string>
+    <string name="media_strip">メタデータを削除して保存</string>
+    <string name="media_no_exif">EXIF データはありません。</string>
+    <string name="media_meta">メタデータ</string>
+
+    <string name="link_cleaner">CleanLink と QR</string>
+    <string name="link_url">URL</string>
+    <string name="link_clean">URL をクリーン</string>
+    <string name="link_removed">削除したトラッカー</string>
+    <string name="link_make_qr">QR を作成</string>
+    <string name="link_save_qr">QR を保存</string>
+
+    <string name="totp_title">オフライン TOTP (RFC 6238)</string>
+    <string name="totp_add">アカウントを追加</string>
+    <string name="totp_label">ラベル</string>
+    <string name="totp_secret">シークレットまたは otpauth:// URI</string>
+
+    <string name="aes_title">AES-256-GCM 保管庫</string>
+    <string name="aes_text">テキスト</string>
+    <string name="aes_pass">パスフレーズ</string>
+    <string name="aes_encrypt">暗号化</string>
+    <string name="aes_decrypt">復号化</string>
+    <string name="aes_file">ファイル</string>
+    <string name="aes_pick_file">ファイルを選択</string>
+    <string name="aes_file_out">出力</string>
+
+    <string name="scan_title">ドキュメントスキャナー (PDF)</string>
+    <string name="scan_pick">画像を選択</string>
+    <string name="scan_enhance">補正して PDF で保存</string>
+    <string name="scan_saved">保存済み PDF</string>
+    <string name="scan_page">ページ</string>
+
+    <string name="ledger_title">オフライン家計簿</string>
+    <string name="ledger_expense">支出</string>
+    <string name="ledger_income">収入</string>
+    <string name="ledger_mileage">走行距離 (km)</string>
+    <string name="ledger_amount">金額</string>
+    <string name="ledger_note">メモ</string>
+    <string name="ledger_total">合計</string>
+    <string name="ledger_add">項目を追加</string>
+    <string name="ledger_income_total">収入合計</string>
+    <string name="ledger_mileage_total">距離合計</string>
+
+    <string name="capture_title">通知とクリップのキャッチャー</string>
+    <string name="capture_notif">通知履歴</string>
+    <string name="capture_clip">クリップボード履歴</string>
+    <string name="capture_enable">通知アクセスを有効にする</string>
+    <string name="capture_empty">まだキャプチャしていません。</string>
+
+    <string name="focus_title">フォーカスセッション</string>
+    <string name="focus_toggle">開始または停止</string>
+    <string name="focus_elapsed">経過</string>
+
+    <string name="pocket_interval">インターバルとベンチ</string>
+    <string name="pocket_work">運動 (秒)</string>
+    <string name="pocket_rest">休憩 (秒)</string>
+    <string name="pocket_rounds">ラウンド</string>
+    <string name="pocket_fasting">断食タイマー</string>
+    <string name="pocket_stopwatch">ストップウォッチ</string>
+    <string name="pocket_lap">ラップ</string>
+    <string name="pocket_compass">コンパス</string>
+    <string name="pocket_level">水準器</string>
+    <string name="pocket_db">騒音計 (dB)</string>
+    <string name="pocket_convert">単位変換</string>
+    <string name="pocket_flash">ライトと画面灯</string>
+    <string name="pocket_torch">懐中電灯</string>
+    <string name="pocket_screen_white">白色ライト</string>
+    <string name="pocket_screen_red">赤色ライト</string>
+    <string name="pocket_sos">SOS ストロボ</string>
+    <string name="pocket_azimuth">方位角</string>
+    <string name="pocket_value">値</string>
+    <string name="pocket_round">ラウンド</string>
+    <string name="pocket_session">セッション</string>
+    <string name="cat_length">長さ</string>
+    <string name="cat_weight">重さ</string>
+    <string name="cat_temp">温度</string>
+    <string name="cat_volume">体積</string>
+    <string name="cat_speed">速度</string>
+
+    <!-- Security -->
+    <string name="sec_theme">カメレオンテーマ</string>
+    <string name="theme_oled">OLED Stealth（純黒）</string>
+    <string name="theme_material">Material You（動的）</string>
+    <string name="theme_mono">Graphene モノクローム</string>
+    <string name="sec_lock">アプリロック</string>
+    <string name="sec_pin">PIN</string>
+    <string name="sec_pin_confirm">PIN の確認</string>
+    <string name="sec_set_pin">PIN を設定</string>
+    <string name="sec_clear_pin">PIN を削除</string>
+    <string name="sec_lock_on">ロック有効</string>
+    <string name="sec_lock_off">ロック無効</string>
+    <string name="sec_duress">緊急 PIN（データ消去）</string>
+    <string name="sec_set_duress">緊急 PIN を設定</string>
+    <string name="sec_biometric">生体認証でロック解除</string>
+    <string name="sec_biometric_unavailable">生体認証は利用できません</string>
+    <string name="sec_timeout">ロックまでの時間</string>
+    <string name="sec_timeout_0">すぐ</string>
+    <string name="sec_timeout_1">1分</string>
+    <string name="sec_timeout_2">5分</string>
+    <string name="sec_unlock">ロック解除</string>
+    <string name="sec_wrong_pin">PIN が違います</string>
+    <string name="sec_pin_mismatch">PIN が一致しません</string>
+    <string name="sec_fill_pin">4桁以上の PIN を入力</string>
+    <string name="sec_biometric_unlock">生体認証を使う</string>
+    <string name="sec_biometric_title">LIGHT Multitool のロック解除</string>
+    <string name="sec_use_pin">PIN を使う</string>
+    <string name="sec_display">表示とプライバシー</string>
+    <string name="sec_compact">コンパクト表示（技術者）</string>
+    <string name="sec_demo">デモモード（識別子を隠す）</string>
+    <string name="sec_secure_lock">セキュアロック画面（スクショ不可）</string>
+    <string name="sec_usb">USB 侵入アラート</string>
+    <string name="sec_usb_connected">USB デバイス接続中</string>
+    <string name="sec_usb_none">USB デバイスなし</string>
+    <string name="sec_usb_alert">セッション中に USB デバイスが接続されました</string>
+    <string name="sec_signature">APK 署名証明書 SHA-256</string>
+    <string name="sec_panic">緊急ワイプ</string>
+    <string name="sec_panic_desc">アプリのデータ、データベース、プライベートファイルをすべて削除します。</string>
+    <string name="sec_panic_confirm">すべてのデータを消去しますか？</string>
+    <string name="sec_wiped">すべてのデータを消去しました</string>
+</resources>

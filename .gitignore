@@ -1,0 +1,19 @@
+# Build output
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+
+# Local tooling
+*.log
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Chat screenshots / AI Studio assets must never be committed
+public/assets/aistudio/
+**/public/assets/aistudio/

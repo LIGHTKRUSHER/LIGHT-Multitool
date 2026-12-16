@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIGHT Multitool</string>
+
+    <!-- Common -->
+    <string name="apply">Terapkan</string>
+    <string name="reset">Atur ulang</string>
+    <string name="run">Jalankan</string>
+    <string name="copy">Salin</string>
+    <string name="delete">Hapus</string>
+    <string name="add">Tambah</string>
+    <string name="save">Simpan</string>
+    <string name="refresh">Segarkan</string>
+    <string name="start">Mulai</string>
+    <string name="stop">Hentikan</string>
+    <string name="pause">Jeda</string>
+    <string name="resume">Lanjutkan</string>
+    <string name="clear">Bersihkan</string>
+    <string name="confirm">Konfirmasi</string>
+    <string name="cancel">Batal</string>
+    <string name="close">Tutup</string>
+    <string name="enabled">Aktif</string>
+    <string name="disabled">Nonaktif</string>
+    <string name="unknown">Tidak diketahui</string>
+    <string name="open_settings">Buka setelan</string>
+    <string name="on">Nyala</string>
+    <string name="off">Mati</string>
+    <string name="auto">Otomatis</string>
+    <string name="result">Hasil</string>
+    <string name="copied">Tersalin</string>
+    <string name="saved">Tersimpan</string>
+    <string name="search">Cari</string>
+    <string name="export">Ekspor</string>
+    <string name="open">Buka</string>
+    <string name="read">Baca</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="none">Tidak ada</string>
+    <string name="remove">Hapus</string>
+    <string name="ok">OK</string>
+    <string name="failed">Gagal</string>
+    <string name="loading">Memuat…</string>
+    <string name="hint_package">com.example.app</string>
+    <string name="label_package">Paket</string>
+    <string name="hint_digits">0</string>
+    <string name="hint_optional">Opsional</string>
+
+    <!-- Tabs -->
+    <string name="tab_command">Perintah</string>
+    <string name="tab_system">Sistem</string>
+    <string name="tab_daily">Harian</string>
+    <string name="tab_security">Keamanan</string>
+
+    <!-- Command Center -->
+    <string name="cc_telemetry">Telemetri perangkat</string>
+    <string name="cc_device">Perangkat</string>
+    <string name="cc_soc">SoC</string>
+    <string name="cc_battery">Baterai</string>
+    <string name="cc_charging">Mengisi daya</string>
+    <string name="cc_temp">Suhu</string>
+    <string name="cc_refresh">Laju segar</string>
+    <string name="cc_access">Akses</string>
+    <string name="cc_root">Root</string>
+    <string name="cc_adb">ADB</string>
+    <string name="cc_alerts">Peringatan pintar</string>
+    <string name="cc_alert_battery">Baterai di atas 80% dan sedang diisi. Cabut pengisi daya.</string>
+    <string name="cc_alert_temp">Perangkat panas. Biarkan dingin.</string>
+    <string name="cc_alert_none">Tidak ada peringatan.</string>
+    <string name="cc_quick">Aksi cepat</string>
+    <string name="cc_anim_075">Animasi 0,75x</string>
+    <string name="cc_debloat">Debloat</string>
+    <string name="cc_clear_cache">Bersihkan cache</string>
+    <string name="cc_reboot">Reboot</string>
+    <string name="cc_reboot_title">Opsi reboot</string>
+    <string name="cc_reboot_normal">Normal</string>
+    <string name="cc_reboot_recovery">Recovery</string>
+    <string name="cc_reboot_bootloader">Bootloader</string>
+    <string name="cc_reboot_fastboot">Fastboot</string>
+    <string name="cc_reboot_safe">Mode aman</string>
+    <string name="cc_reboot_systemui">Mulai ulang SystemUI</string>
+    <string name="cc_profiles">Profil sekali sentuh</string>
+    <string name="cc_profiles_hint">Ketuk untuk melihat pratinjau perintah, lalu terapkan.</string>
+    <string name="profile_stock">Setelan stok cepat</string>
+    <string name="profile_battery">Hemat baterai maksimal</string>
+    <string name="cc_preview">Pratinjau uji coba</string>
+    <string name="cc_dock">Kisi tepi dan favorit</string>
+    <string name="cc_dock_hint">Pilih hingga 4 modul.</string>
+    <string name="cc_dock_presets">Preset kisi</string>
+    <string name="cc_dock_full">Kisi penuh. Hapus satu modul dulu.</string>
+    <string name="preset_daily">Pengguna harian</string>
+    <string name="preset_advanced">Pengguna ahli tanpa root</string>
+    <string name="preset_root">Insinyur root dan kernel</string>
+    <string name="preset_privacy">Privasi dan diagnostik</string>
+    <string name="module_anim">Kecepatan UI</string>
+    <string name="module_debloat">Debloat</string>
+    <string name="module_battery">Baterai dan Doze</string>
+    <string name="module_privacy">Privasi dan DNS</string>
+    <string name="module_logcat">Logcat</string>
+    <string name="module_flags">Flag tersembunyi</string>
+    <string name="module_hardware">Perangkat keras</string>
+    <string name="module_root">Root dan kernel</string>
+
+    <!-- System tabs -->
+    <string name="sys_workbench">Workbench</string>
+    <string name="sys_hardware">Perangkat keras</string>
+    <string name="sys_root">Root dan kernel</string>
+    <string name="deck_ui">UI, layar, dan kecepatan</string>
+    <string name="deck_packages">Paket dan bloat</string>
+    <string name="deck_battery">Baterai, Doze, dan AppOps</string>
+    <string name="deck_privacy">Privasi, DNS, dan izin</string>
+    <string name="deck_diag">Diagnostik, logcat, dan makro</string>
+    <string name="deck_flags">Flag dan menu tersembunyi</string>
+
+    <!-- Deck 1 -->
+    <string name="d1_scales">Skala animasi</string>
+    <string name="d1_window">Jendela</string>
+    <string name="d1_transition">Transisi</string>
+    <string name="d1_animator">Animator</string>
+    <string name="d1_refresh">Laju segar (Hz)</string>
+    <string name="d1_min_hz">Min Hz</string>
+    <string name="d1_max_hz">Maks Hz</string>
+    <string name="d1_density">Kepadatan (DPI)</string>
+    <string name="d1_resolution">Resolusi (LxT)</string>
+    <string name="d1_apply_rollback">Terapkan dengan rollback 15 dtk</string>
+    <string name="d1_rollback_hint">Perubahan dikembalikan setelah 15 detik kecuali dikonfirmasi.</string>
+    <string name="d1_status_icons">Ikon bilah status hitam</string>
+    <string name="d1_force_dark">Mode Gelap paksa</string>
+    <string name="d1_write_settings">Izinkan Write Settings</string>
+
+    <!-- Deck 2 -->
+    <string name="d2_search">Cari aplikasi</string>
+    <string name="d2_installed">Aplikasi terpasang</string>
+    <string name="d2_actions">Aksi paket</string>
+    <string name="d2_disable">Nonaktifkan</string>
+    <string name="d2_uninstall">Copot untuk pengguna 0</string>
+    <string name="d2_enable">Aktifkan</string>
+    <string name="d2_suspend">Tangguhkan</string>
+    <string name="d2_unsuspend">Lanjutkan</string>
+    <string name="d2_compile">Kompilasi profil speed</string>
+    <string name="d2_extract">Ekstrak APK</string>
+    <string name="d2_clear_cache">Bersihkan cache (root)</string>
+    <string name="d2_presets">Preset bloat OEM</string>
+    <string name="d2_disable_safe">Nonaktifkan semua paket SAFE</string>
+    <string name="d2_no_bloat">Tidak ada daftar bloat untuk preset ini.</string>
+    <string name="d2_selected">Dipilih</string>
+    <string name="d2_confirm_risky">Paket ini punya peringatan risiko. Lanjutkan?</string>
+    <string name="risk_safe">AMAN</string>
+    <string name="risk_warn">HATI-HATI</string>
+    <string name="risk_critical">KRITIS</string>
+
+    <!-- Deck 3 -->
+    <string name="d3_doze">Doze</string>
+    <string name="d3_force_idle">Paksa idle</string>
+    <string name="d3_unforce">Batalkan paksa idle</string>
+    <string name="d3_appops">AppOps wake lock</string>
+    <string name="d3_ignore">Abaikan</string>
+    <string name="d3_allow">Izinkan</string>
+    <string name="d3_bucket">Bucket standby</string>
+    <string name="d3_bucket_active">Aktif</string>
+    <string name="d3_bucket_working">Working set</string>
+    <string name="d3_bucket_frequent">Sering</string>
+    <string name="d3_bucket_rare">Jarang</string>
+    <string name="d3_bucket_restricted">Terbatas</string>
+    <string name="d3_game">Mode game</string>
+    <string name="d3_game_perf">Performa</string>
+    <string name="d3_game_battery">Baterai</string>
+    <string name="d3_game_standard">Standar</string>
+    <string name="d3_cached">Maks proses cache</string>
+
+    <!-- Deck 4 -->
+    <string name="d4_dns">DNS privat (DoT)</string>
+    <string name="d4_dns_custom">Hostname khusus</string>
+    <string name="d4_scan">Pemindaian latar belakang</string>
+    <string name="d4_disable_wifi_scan">Nonaktifkan pindai Wi-Fi</string>
+    <string name="d4_disable_ble_scan">Nonaktifkan pindai BLE</string>
+    <string name="d4_grant">Beri izin runtime</string>
+    <string name="d4_restricted">Setelan terbatas</string>
+    <string name="d4_open_app_info">Buka info aplikasi</string>
+
+    <!-- Deck 5 -->
+    <string name="d5_logcat">Logcat</string>
+    <string name="d5_filter">Filter</string>
+    <string name="d5_view">Muat log</string>
+    <string name="d5_export">Ekspor log</string>
+    <string name="d5_dumpsys">Parser dumpsys</string>
+    <string name="d5_battery_info">Baterai</string>
+    <string name="d5_thermal_info">Termal</string>
+    <string name="d5_memory_info">Memori</string>
+    <string name="d5_macro">Makro shell (.amtprofile)</string>
+    <string name="d5_run_macro">Jalankan makro</string>
+    <string name="d5_save_macro">Simpan makro</string>
+
+    <!-- Deck 6 -->
+    <string name="d6_freeform">Jendela freeform</string>
+    <string name="d6_desktop">Mode desktop</string>
+    <string name="d6_predictive">Predictive back</string>
+    <string name="d6_tuner">Penyetel SystemUI</string>
+    <string name="d6_radio">Info radio</string>
+    <string name="d6_gms">GMS DeviceConfig</string>
+    <string name="d6_dial_code">Kode dial tersalin</string>
+
+    <!-- Hardware -->
+    <string name="hw_cpu">CPU dan SoC</string>
+    <string name="hw_display">Layar dan panel</string>
+    <string name="hw_uniformity">Uji keseragaman OLED</string>
+    <string name="hw_sensors">Sensor</string>
+    <string name="hw_network">Jaringan dan seluler</string>
+    <string name="hw_ping">Uji ping</string>
+    <string name="hw_perm_audit">Auditor izin aplikasi</string>
+    <string name="hw_reference">Referensi lapangan offline</string>
+    <string name="hw_pinout">Pinout</string>
+    <string name="hw_wire">Ukuran kabel 12V</string>
+    <string name="hw_obd">Kode OBD-II</string>
+    <string name="hw_cores">Inti</string>
+    <string name="hw_memory">Memori</string>
+    <string name="hw_hdr">HDR</string>
+    <string name="hw_wide_color">Gamut warna lebar</string>
+    <string name="hw_operator">Operator</string>
+    <string name="hw_transport">Transportasi</string>
+    <string name="hw_modes">Mode layar</string>
+
+    <!-- Root -->
+    <string name="root_status">Status root</string>
+    <string name="root_available">Root tersedia</string>
+    <string name="root_missing">Root tidak tersedia</string>
+    <string name="root_note">Perintah root butuh Magisk, KernelSU, atau APatch.</string>
+    <string name="root_governor">Governor CPU</string>
+    <string name="root_min_freq">Frekuensi min (kHz)</string>
+    <string name="root_max_freq">Frekuensi maks (kHz)</string>
+    <string name="root_uclamp">uclamp maks</string>
+    <string name="root_gpu">GPU devfreq</string>
+    <string name="root_io">Penjadwal I/O</string>
+    <string name="root_swappiness">Swappiness (VM/ZRAM)</string>
+    <string name="root_kcal">KCAL RGB</string>
+    <string name="root_wakelocks">Wake lock</string>
+    <string name="root_modules">Modul kernel</string>
+    <string name="root_boot">Persistensi boot (BYOF)</string>
+    <string name="root_install_boot">Pasang skrip boot</string>
+    <string name="root_remove_boot">Hapus skrip boot</string>
+    <string name="root_path">Path</string>
+    <string name="root_value">Nilai</string>
+
+    <!-- Daily -->
+    <string name="daily_media">Media dan tautan</string>
+    <string name="daily_crypto">Kripto dan vault</string>
+    <string name="daily_ledger">Buku besar dan tangkapan</string>
+    <string name="daily_pocket">Alat saku</string>
+
+    <string name="media_cleaner">Pembersih media: EXIF dan GPS</string>
+    <string name="media_pick">Pilih foto</string>
+    <string name="media_strip">Hapus metadata dan simpan</string>
+    <string name="media_no_exif">Tidak ada data EXIF.</string>
+    <string name="media_meta">Metadata</string>
+
+    <string name="link_cleaner">CleanLink dan QR</string>
+    <string name="link_url">URL</string>
+    <string name="link_clean">Bersihkan URL</string>
+    <string name="link_removed">Pelacak dihapus</string>
+    <string name="link_make_qr">Buat QR</string>
+    <string name="link_save_qr">Simpan QR</string>
+
+    <string name="totp_title">TOTP offline (RFC 6238)</string>
+    <string name="totp_add">Tambah akun</string>
+    <string name="totp_label">Label</string>
+    <string name="totp_secret">Secret atau URI otpauth://</string>
+
+    <string name="aes_title">Vault AES-256-GCM</string>
+    <string name="aes_text">Teks</string>
+    <string name="aes_pass">Frasa sandi</string>
+    <string name="aes_encrypt">Enkripsi</string>
+    <string name="aes_decrypt">Dekripsi</string>
+    <string name="aes_file">File</string>
+    <string name="aes_pick_file">Pilih file</string>
+    <string name="aes_file_out">Keluaran</string>
+
+    <string name="scan_title">Pemindai dokumen (PDF)</string>
+    <string name="scan_pick">Pilih gambar</string>
+    <string name="scan_enhance">Tingkatkan dan simpan PDF</string>
+    <string name="scan_saved">PDF tersimpan</string>
+    <string name="scan_page">Halaman</string>
+
+    <string name="ledger_title">Buku besar offline</string>
+    <string name="ledger_expense">Pengeluaran</string>
+    <string name="ledger_income">Pemasukan</string>
+    <string name="ledger_mileage">Jarak (km)</string>
+    <string name="ledger_amount">Jumlah</string>
+    <string name="ledger_note">Catatan</string>
+    <string name="ledger_total">Total</string>
+    <string name="ledger_add">Tambah entri</string>
+    <string name="ledger_income_total">Total pemasukan</string>
+    <string name="ledger_mileage_total">Total jarak</string>
+
+    <string name="capture_title">Penangkap notifikasi dan klip</string>
+    <string name="capture_notif">Riwayat notifikasi</string>
+    <string name="capture_clip">Riwayat papan klip</string>
+    <string name="capture_enable">Aktifkan akses notifikasi</string>
+    <string name="capture_empty">Belum ada yang tertangkap.</string>
+
+    <string name="focus_title">Sesi fokus</string>
+    <string name="focus_toggle">Mulai atau berhenti</string>
+    <string name="focus_elapsed">Berlalu</string>
+
+    <string name="pocket_interval">Interval dan bench</string>
+    <string name="pocket_work">Kerja (dtk)</string>
+    <string name="pocket_rest">Istirahat (dtk)</string>
+    <string name="pocket_rounds">Putaran</string>
+    <string name="pocket_fasting">Timer puasa</string>
+    <string name="pocket_stopwatch">Stopwatch</string>
+    <string name="pocket_lap">Lap</string>
+    <string name="pocket_compass">Kompas</string>
+    <string name="pocket_level">Waterpass gelembung</string>
+    <string name="pocket_db">Pengukur suara (dB)</string>
+    <string name="pocket_convert">Konverter satuan</string>
+    <string name="pocket_flash">Senter dan lampu</string>
+    <string name="pocket_torch">Senter</string>
+    <string name="pocket_screen_white">Lampu putih</string>
+    <string name="pocket_screen_red">Lampu merah</string>
+    <string name="pocket_sos">Strobe SOS</string>
+    <string name="pocket_azimuth">Azimut</string>
+    <string name="pocket_value">Nilai</string>
+    <string name="pocket_round">Putaran</string>
+    <string name="pocket_session">Sesi</string>
+    <string name="cat_length">Panjang</string>
+    <string name="cat_weight">Berat</string>
+    <string name="cat_temp">Suhu</string>
+    <string name="cat_volume">Volume</string>
+    <string name="cat_speed">Kecepatan</string>
+
+    <!-- Security -->
+    <string name="sec_theme">Tema bunglon</string>
+    <string name="theme_oled">OLED Stealth (hitam pekat)</string>
+    <string name="theme_material">Material You (dinamis)</string>
+    <string name="theme_mono">Graphene Monokrom</string>
+    <string name="sec_lock">Kunci aplikasi</string>
+    <string name="sec_pin">PIN</string>
+    <string name="sec_pin_confirm">Konfirmasi PIN</string>
+    <string name="sec_set_pin">Atur PIN</string>
+    <string name="sec_clear_pin">Hapus PIN</string>
+    <string name="sec_lock_on">Kunci aktif</string>
+    <string name="sec_lock_off">Kunci nonaktif</string>
+    <string name="sec_duress">PIN duress (hapus data)</string>
+    <string name="sec_set_duress">Atur PIN duress</string>
+    <string name="sec_biometric">Buka kunci dengan biometrik</string>
+    <string name="sec_biometric_unavailable">Biometrik tidak tersedia</string>
+    <string name="sec_timeout">Batas kunci</string>
+    <string name="sec_timeout_0">Segera</string>
+    <string name="sec_timeout_1">1 menit</string>
+    <string name="sec_timeout_2">5 menit</string>
+    <string name="sec_unlock">Buka kunci</string>
+    <string name="sec_wrong_pin">PIN salah</string>
+    <string name="sec_pin_mismatch">PIN tidak cocok</string>
+    <string name="sec_fill_pin">Masukkan PIN minimal 4 digit</string>
+    <string name="sec_biometric_unlock">Pakai biometrik</string>
+    <string name="sec_biometric_title">Buka kunci LIGHT Multitool</string>
+    <string name="sec_use_pin">Pakai PIN</string>
+    <string name="sec_display">Tampilan dan privasi</string>
+    <string name="sec_compact">Kepadatan ringkas (insinyur)</string>
+    <string name="sec_demo">Mode demo (sembunyikan ID)</string>
+    <string name="sec_secure_lock">Layar kunci aman (tanpa tangkapan layar)</string>
+    <string name="sec_usb">Peringatan intrusi USB</string>
+    <string name="sec_usb_connected">Perangkat USB terhubung</string>
+    <string name="sec_usb_none">Tidak ada perangkat USB</string>
+    <string name="sec_usb_alert">Perangkat USB dicolokkan saat sesi aktif</string>
+    <string name="sec_signature">SHA-256 sertifikat penanda tangan APK</string>
+    <string name="sec_panic">Hapus darurat</string>
+    <string name="sec_panic_desc">Menghapus semua data aplikasi, database, dan file privat.</string>
+    <string name="sec_panic_confirm">Hapus semua data?</string>
+    <string name="sec_wiped">Semua data dihapus</string>
+</resources>
