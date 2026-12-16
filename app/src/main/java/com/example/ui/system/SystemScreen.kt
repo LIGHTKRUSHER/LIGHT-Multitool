@@ -23,8 +23,10 @@ import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Monitor
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.Smartphone
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -32,6 +34,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,12 +54,17 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.ui.theme.LocalInstrumentColors
+import com.example.ui.update.UpdateUiState
 import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
 fun SystemScreen(
     viewModel: SystemViewModel,
+    updateState: UpdateUiState,
+    onCheckUpdate: () -> Unit,
+    onDownloadUpdate: (String) -> Unit,
+    onRequestNotifPermission: () -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -105,6 +113,65 @@ fun SystemScreen(
                     Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.system_export))
+                }
+            }
+
+            // App Version & Updates Card
+            TelemetrySectionCard(
+                title = stringResource(R.string.update_card_title),
+                icon = Icons.Filled.SystemUpdate,
+                accentColor = instrument.photonAmber
+            ) {
+                SpecRow(stringResource(R.string.update_installed_version), "v${updateState.installedVersion}")
+                SpecRow(
+                    stringResource(R.string.update_fcm_channel),
+                    if (updateState.fcmConnected) stringResource(R.string.update_fcm_active)
+                    else stringResource(R.string.update_fcm_pending)
+                )
+                updateState.statusMessage?.let { msg ->
+                    Text(
+                        text = msg,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = instrument.opticCyan
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = onCheckUpdate,
+                        enabled = !updateState.isChecking,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("check_update_button")
+                    ) {
+                        Text(
+                            if (updateState.isChecking) stringResource(R.string.update_checking)
+                            else stringResource(R.string.update_check_button)
+                        )
+                    }
+                    if (!updateState.hasNotificationPermission) {
+                        OutlinedButton(
+                            onClick = onRequestNotifPermission,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Filled.NotificationsActive, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.update_enable_notif))
+                        }
+                    } else if (updateState.availableUpdate != null) {
+                        OutlinedButton(
+                            onClick = {
+                                val target = updateState.availableUpdate.apkDownloadUrl
+                                    ?: updateState.availableUpdate.releaseUrl
+                                onDownloadUpdate(target)
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(stringResource(R.string.update_action_download))
+                        }
+                    }
                 }
             }
 

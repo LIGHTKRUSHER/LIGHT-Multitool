@@ -219,4 +219,24 @@
     <string name="report_ram">RAM: %1$s / %2$s</string>
     <string name="report_storage">Storage: %1$s / %2$s</string>
     <string name="report_sensors">Hardware Sensors (%1$d):</string>
+
+    <!-- App Updates & Notifications -->
+    <string name="update_channel_name">App Updates</string>
+    <string name="update_channel_desc">Notifications when a new LIGHT Multitool APK release is available</string>
+    <string name="update_notif_title">Update Available: v%1$s</string>
+    <string name="update_notif_body">A new version of LIGHT Multitool is ready to download from GitHub Releases.</string>
+    <string name="update_banner_title">New Release v%1$s Available</string>
+    <string name="update_banner_current">Installed: v%1$s</string>
+    <string name="update_action_download">Download APK</string>
+    <string name="update_action_dismiss">Later</string>
+    <string name="update_card_title">App Version &amp; Updates</string>
+    <string name="update_installed_version">Installed Version</string>
+    <string name="update_fcm_channel">Push Notification (FCM)</string>
+    <string name="update_fcm_active">Connected (Topic: app_updates)</string>
+    <string name="update_fcm_pending">Awaiting google-services.json</string>
+    <string name="update_check_button">Check Updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_up_to_date">You are on the latest version (v%1$s)</string>
+    <string name="update_check_failed">Unable to reach GitHub Releases</string>
+    <string name="update_enable_notif">Enable Notifications</string>
 </resources>

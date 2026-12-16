@@ -219,4 +219,24 @@
     <string name="report_ram">RAM: %1$s / %2$s</string>
     <string name="report_storage">Penyimpanan: %1$s / %2$s</string>
     <string name="report_sensors">Sensor Perangkat (%1$d):</string>
+
+    <!-- Pembaruan Aplikasi & Notifikasi -->
+    <string name="update_channel_name">Pembaruan Aplikasi</string>
+    <string name="update_channel_desc">Notifikasi saat rilis APK LIGHT Multitool versi baru tersedia</string>
+    <string name="update_notif_title">Pembaruan Tersedia: v%1$s</string>
+    <string name="update_notif_body">Versi terbaru LIGHT Multitool siap diunduh dari GitHub Releases.</string>
+    <string name="update_banner_title">Versi Baru v%1$s Tersedia</string>
+    <string name="update_banner_current">Terpasang: v%1$s</string>
+    <string name="update_action_download">Unduh APK</string>
+    <string name="update_action_dismiss">Nanti</string>
+    <string name="update_card_title">Versi &amp; Pembaruan Aplikasi</string>
+    <string name="update_installed_version">Versi Terpasang</string>
+    <string name="update_fcm_channel">Notifikasi Push (FCM)</string>
+    <string name="update_fcm_active">Terhubung (Topik: app_updates)</string>
+    <string name="update_fcm_pending">Menunggu google-services.json</string>
+    <string name="update_check_button">Cek Pembaruan</string>
+    <string name="update_checking">Memeriksa…</string>
+    <string name="update_up_to_date">Sudah memakai versi terbaru (v%1$s)</string>
+    <string name="update_check_failed">Gagal terhubung ke GitHub Releases</string>
+    <string name="update_enable_notif">Aktifkan Notifikasi</string>
 </resources>
