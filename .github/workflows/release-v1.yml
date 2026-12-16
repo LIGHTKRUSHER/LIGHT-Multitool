@@ -1,0 +1,56 @@
+name: Release v1.0.0
+
+on:
+  push:
+    branches: [ v1.0.0 ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Name APK
+        id: apk
+        run: |
+          SRC=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          NAME="LIGHT-Multitool-v1.0.0.apk"
+          cp "$SRC" "app/build/outputs/apk/debug/$NAME"
+          echo "path=app/build/outputs/apk/debug/$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release v1.0.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK="${{ steps.apk.outputs.path }}"
+          if ! gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release create v1.0.0 "$APK" --target 4983134609bb2d85ffe0a01e3a0c69d471ba525b46c8d084ac47330c84d0dd92 --title "LIGHT Multitool v1.0.0" --generate-notes
+          else
+            gh release upload v1.0.0 "$APK" --clobber
+          fi
+
+      - name: Delete temporary branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/heads/v1.0.0" || true
