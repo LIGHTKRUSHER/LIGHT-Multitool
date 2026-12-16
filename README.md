@@ -27,11 +27,11 @@ Requirements: JDK 17 and Android SDK 35 with build-tools 35.0.0.
 gradle assembleDebug
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## GitHub Actions
 
-`.github/workflows/build-apk.yml` builds a debug APK on every push and pull request to `main`, uploads it as an artifact, and creates or updates a GitHub Release with the APK when a tag like `v1.0.0` is pushed.
+`.github/workflows/build-apk.yml` builds the APK on every push and pull request to `main`, uploads it as the `LIGHT-Multitool` artifact, and creates or updates a GitHub Release with `LIGHT-Multitool-<tag>.apk` when a tag like `v1.0.0` is pushed.
 
 ## Chat screenshots
 

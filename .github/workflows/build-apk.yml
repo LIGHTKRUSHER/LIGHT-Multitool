@@ -35,11 +35,23 @@ jobs:
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
 
+      - name: Name APK
+        id: apk
+        run: |
+          SRC=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            NAME="LIGHT-Multitool-${GITHUB_REF_NAME}.apk"
+          else
+            NAME="LIGHT-Multitool.apk"
+          fi
+          cp "$SRC" "app/build/outputs/apk/debug/$NAME"
+          echo "path=app/build/outputs/apk/debug/$NAME" >> "$GITHUB_OUTPUT"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LIGHT-Multitool-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: LIGHT-Multitool
+          path: ${{ steps.apk.outputs.path }}
           if-no-files-found: error
 
       - name: Publish GitHub Release on version tag
@@ -47,7 +59,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          APK="${{ steps.apk.outputs.path }}"
           if ! gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             gh release create "${GITHUB_REF_NAME}" "$APK" --title "LIGHT Multitool ${GITHUB_REF_NAME}" --generate-notes
           else
