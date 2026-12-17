@@ -9,3 +9,8 @@
 /app/build/
 /public/assets/aistudio/
 .DS_Store
+
+# Local Firebase configuration (never commit)
+app/google-services.json
+app/google-services (*).json
+*firebase-adminsdk*.json

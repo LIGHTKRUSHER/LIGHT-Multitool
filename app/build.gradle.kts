@@ -4,6 +4,12 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Apply Google Services only when the local Firebase config is present so the
+// project still compiles cleanly without app/google-services.json.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "com.example"
     compileSdk = 36
@@ -48,10 +54,6 @@ android {
         buildConfig = true
         aidl = true
     }
-}
-
-if (file("google-services.json").exists()) {
-    apply(plugin = "com.google.gms.google-services")
 }
 
 kotlin {

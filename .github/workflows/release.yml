@@ -48,10 +48,13 @@ jobs:
         run: |
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            echo "Temporary app/google-services.json written from GOOGLE_SERVICES_JSON secret."
           elif [ -f "app/google-services.json" ]; then
             echo "app/google-services.json already present and preserved."
           elif [ -f "google-services.json" ]; then
             cp google-services.json app/google-services.json
+          else
+            echo "GOOGLE_SERVICES_JSON secret not set; building without Firebase config."
           fi
 
       - name: Configure debug keystore
@@ -98,6 +101,12 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+
+      - name: Remove temporary google-services.json
+        if: always()
+        run: |
+          rm -f app/google-services.json
+          rm -f "app/google-services ("*").json"
 
       - name: Sign (v1/v2/v3) and prepare Release APK
         run: |

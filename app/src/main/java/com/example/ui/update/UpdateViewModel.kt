@@ -1,6 +1,8 @@
 package com.example.ui.update
 
 import android.app.Application
+import android.content.Context
+import android.content.SharedPreferences
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.BuildConfig
@@ -30,27 +32,48 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     private val _uiState = MutableStateFlow(
         UpdateUiState(
             hasNotificationPermission = UpdateNotificationHelper.hasNotificationPermission(application),
-            fcmConnected = UpdateFirebaseMessagingService.subscribeToUpdateTopicIfReady(application)
+            fcmConnected = UpdateFirebaseMessagingService.isUpdateTopicSubscribed(application)
         )
     )
     val uiState: StateFlow<UpdateUiState> = _uiState.asStateFlow()
 
     private var notifiedVersion: String? = null
 
+    private val updatePrefs: SharedPreferences = application.applicationContext.getSharedPreferences(
+        UpdateFirebaseMessagingService.UPDATE_PREFS_NAME,
+        Context.MODE_PRIVATE
+    )
+
+    private val topicSubscriptionListener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
+        if (key == UpdateFirebaseMessagingService.KEY_TOPIC_SUBSCRIBED) {
+            val subscribed = prefs.getBoolean(key, false)
+            _uiState.update { it.copy(fcmConnected = subscribed) }
+        }
+    }
+
     init {
         UpdateNotificationHelper.ensureChannel(application)
+        updatePrefs.registerOnSharedPreferenceChangeListener(topicSubscriptionListener)
+        refreshFcmSubscription()
         checkForUpdates(silentIfUnavailable = true)
+    }
+
+    override fun onCleared() {
+        updatePrefs.unregisterOnSharedPreferenceChangeListener(topicSubscriptionListener)
+        super.onCleared()
+    }
+
+    private fun refreshFcmSubscription() {
+        val app = getApplication<Application>()
+        val subscribed = UpdateFirebaseMessagingService.subscribeToUpdateTopicIfReady(app)
+        _uiState.update { it.copy(fcmConnected = subscribed) }
     }
 
     fun refreshNotificationPermission() {
         val app = getApplication<Application>()
         val granted = UpdateNotificationHelper.hasNotificationPermission(app)
-        _uiState.update {
-            it.copy(
-                hasNotificationPermission = granted,
-                fcmConnected = UpdateFirebaseMessagingService.subscribeToUpdateTopicIfReady(app)
-            )
-        }
+        _uiState.update { it.copy(hasNotificationPermission = granted) }
+        refreshFcmSubscription()
         val available = _uiState.value.availableUpdate
         if (granted && available != null && notifiedVersion != available.latestVersion) {
             dispatchTrayNotification(app, available)
