@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Apps
@@ -26,11 +28,13 @@ import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Terminal
+import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -49,6 +53,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.privileged.PowerAction
@@ -190,7 +196,165 @@ fun ShizukuRootWorkbenchSection(
                 }
             }
 
-            // 2. Animation Scale & Cache Quick Tuning (Shizuku / Root)
+            // 2. Wireless Debugging Pairing (Start Shizuku via ADB pairing code)
+            val pairingSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+            val pairingBusy = labState.pairingInProgress || labState.pairingPortDetecting
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(
+                    1.dp,
+                    when (labState.pairingStatusKind) {
+                        PairingStatusKind.SUCCESS -> instrument.emeraldLock.copy(alpha = 0.65f)
+                        PairingStatusKind.ERROR -> instrument.crimsonAlert.copy(alpha = 0.65f)
+                        else -> MaterialTheme.colorScheme.outlineVariant
+                    }
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(Icons.Filled.Wifi, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(R.string.wb_pair_title), style = MaterialTheme.typography.titleMedium)
+                    }
+                    Text(
+                        text = stringResource(R.string.wb_pair_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = stringResource(R.string.wb_pair_steps),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (!pairingSupported) {
+                        Text(
+                            text = stringResource(R.string.wb_pair_unsupported),
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = instrument.photonAmber
+                        )
+                    } else if (!privilege.shizukuInstalled) {
+                        Text(
+                            text = stringResource(R.string.wb_pair_need_shizuku),
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = instrument.photonAmber
+                        )
+                    }
+                    OutlinedTextField(
+                        value = labState.pairingCode,
+                        onValueChange = labViewModel::updatePairingCode,
+                        label = { Text(stringResource(R.string.wb_pair_code_label)) },
+                        placeholder = { Text(stringResource(R.string.wb_pair_code_hint)) },
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.NumberPassword,
+                            imeAction = ImeAction.Next
+                        ),
+                        singleLine = true,
+                        enabled = pairingSupported && !pairingBusy,
+                        modifier = Modifier.fillMaxWidth().testTag("pairing_code_input")
+                    )
+                    OutlinedTextField(
+                        value = labState.pairingPort,
+                        onValueChange = labViewModel::updatePairingPort,
+                        label = { Text(stringResource(R.string.wb_pair_port_label)) },
+                        placeholder = { Text(stringResource(R.string.wb_pair_port_hint)) },
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Number,
+                            imeAction = ImeAction.Done
+                        ),
+                        singleLine = true,
+                        enabled = pairingSupported && !pairingBusy,
+                        modifier = Modifier.fillMaxWidth().testTag("pairing_port_input")
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = {
+                                try {
+                                    context.startActivity(
+                                        Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).apply {
+                                            putExtra(":settings:fragment_args_key", "toggle_adb_wireless")
+                                        }
+                                    )
+                                } catch (_: Exception) {
+                                    try {
+                                        context.startActivity(
+                                            Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
+                                        )
+                                    } catch (_: Exception) {
+                                        onShowMessage(context.getString(R.string.wb_pair_open_dev_failed))
+                                    }
+                                }
+                            },
+                            enabled = pairingSupported && !labState.pairingInProgress,
+                            modifier = Modifier.weight(1f).testTag("open_wireless_debugging_button")
+                        ) {
+                            Icon(Icons.Filled.DeveloperMode, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text(stringResource(R.string.wb_pair_open_settings), maxLines = 1)
+                        }
+                        OutlinedButton(
+                            onClick = labViewModel::detectPairingPort,
+                            enabled = pairingSupported && privilege.shizukuInstalled && !pairingBusy,
+                            modifier = Modifier.weight(1f).testTag("detect_pairing_port_button")
+                        ) {
+                            if (labState.pairingPortDetecting) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(16.dp),
+                                    strokeWidth = 2.dp
+                                )
+                            } else {
+                                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                            }
+                            Spacer(Modifier.width(4.dp))
+                            Text(stringResource(R.string.wb_pair_detect_port), maxLines = 1)
+                        }
+                    }
+                    Button(
+                        onClick = labViewModel::pairAndStartShizuku,
+                        enabled = pairingSupported && privilege.shizukuInstalled && !pairingBusy,
+                        modifier = Modifier.fillMaxWidth().testTag("pair_start_shizuku_button")
+                    ) {
+                        if (labState.pairingInProgress) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.onPrimary
+                            )
+                        } else {
+                            Icon(Icons.Filled.Wifi, contentDescription = null, modifier = Modifier.size(16.dp))
+                        }
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.wb_pair_action))
+                    }
+                    if (labState.pairingStatus.isNotBlank()) {
+                        val statusTint = when (labState.pairingStatusKind) {
+                            PairingStatusKind.SUCCESS -> instrument.emeraldLock
+                            PairingStatusKind.ERROR -> instrument.crimsonAlert
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            shape = MaterialTheme.shapes.small,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = labState.pairingStatus,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = statusTint,
+                                modifier = Modifier.padding(8.dp)
+                            )
+                        }
+                    }
+                }
+            }
+
+            // 3. Animation Scale & Cache Quick Tuning (Shizuku / Root)
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
@@ -229,7 +393,7 @@ fun ShizukuRootWorkbenchSection(
                 }
             }
 
-            // 3. Logcat & Dumpsys Diagnostics (Shizuku / Root)
+            // 4. Logcat & Dumpsys Diagnostics (Shizuku / Root)
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
@@ -301,7 +465,7 @@ fun ShizukuRootWorkbenchSection(
                 }
             }
 
-            // 4. App Manager / Safe Debloat (Shizuku / Root)
+            // 5. App Manager / Safe Debloat (Shizuku / Root)
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
@@ -370,7 +534,7 @@ fun ShizukuRootWorkbenchSection(
                 }
             }
 
-            // 5. Root CPU Governor & Power Menu
+            // 6. Root CPU Governor & Power Menu
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)

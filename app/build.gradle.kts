@@ -81,6 +81,10 @@ dependencies {
     implementation(libs.firebase.messaging)
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
+    implementation(libs.libadb.android)
+    implementation(libs.bouncycastle.bcpkix)
+    implementation(libs.bouncycastle.bcprov)
+    implementation(libs.hiddenapibypass)
     implementation(libs.zxing.core)
     debugImplementation(libs.androidx.ui.tooling)
 }

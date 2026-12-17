@@ -10,6 +10,9 @@ kotlinxSerializationJson = "1.8.0"
 firebaseBom = "33.10.0"
 googleServices = "4.4.4"
 shizuku = "13.1.5"
+libadb = "5c2acd4a0b9f6dbca6d10160334ddab8ea2cbd8b"
+bouncyCastle = "1.87"
+hiddenApiBypass = "6.1"
 biometric = "1.4.0"
 exifinterface = "1.4.2"
 zxingCore = "3.5.4"
@@ -36,6 +39,10 @@ firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.r
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging" }
 shizuku-api = { group = "dev.rikka.shizuku", name = "api", version.ref = "shizuku" }
 shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", version.ref = "shizuku" }
+libadb-android = { group = "com.github.MuntashirAkon", name = "libadb-android", version.ref = "libadb" }
+bouncycastle-bcpkix = { group = "org.bouncycastle", name = "bcpkix-jdk15to18", version.ref = "bouncyCastle" }
+bouncycastle-bcprov = { group = "org.bouncycastle", name = "bcprov-jdk15to18", version.ref = "bouncyCastle" }
+hiddenapibypass = { group = "org.lsposed.hiddenapibypass", name = "hiddenapibypass", version.ref = "hiddenApiBypass" }
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxingCore" }
 
 [plugins]
