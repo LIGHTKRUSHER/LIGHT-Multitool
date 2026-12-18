@@ -86,6 +86,21 @@ jobs:
             echo "should_release=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Setup debug keystore for Gradle debug build
+        run: |
+          if [ ! -f "debug.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          echo "debug.keystore tersedia untuk validasi signing Gradle (digunakan hanya sebagai intermediate, ditimpa oleh release keystore saat sign APK)."
+
       - name: Build Debug APK
         run: |
           chmod +x gradlew
