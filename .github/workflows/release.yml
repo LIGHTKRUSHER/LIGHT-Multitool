@@ -57,23 +57,12 @@ jobs:
             echo "GOOGLE_SERVICES_JSON secret not set; building without Firebase config."
           fi
 
-      - name: Configure debug keystore
+      - name: Decode release keystore from secret (base64)
+        env:
+          RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
         run: |
-          if [ ! -f "debug.keystore" ]; then
-            if [ -f "debug.keystore.base64" ]; then
-              base64 -d debug.keystore.base64 > debug.keystore
-            else
-              keytool -genkeypair -v \
-                -keystore debug.keystore \
-                -storepass android \
-                -alias androiddebugkey \
-                -keypass android \
-                -keyalg RSA \
-                -keysize 2048 \
-                -validity 10000 \
-                -dname "CN=Android Debug,O=Android,C=US"
-            fi
-          fi
+          printf '%s' "$RELEASE_KEYSTORE" | base64 -d > "$RUNNER_TEMP/release-keystore.jks"
+          echo "Keystore release didekode ke $RUNNER_TEMP/release-keystore.jks"
 
 
       - name: Resolve release version
@@ -109,6 +98,10 @@ jobs:
           rm -f "app/google-services ("*").json"
 
       - name: Sign (v1/v2/v3) and prepare Release APK
+        env:
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           mkdir -p release-artifacts
           APK_OUT="release-artifacts/LIGHT-Multitool-v${{ steps.version.outputs.version }}.apk"
@@ -117,10 +110,10 @@ jobs:
           if [ -n "$BUILD_TOOLS_DIR" ] && [ -x "$BUILD_TOOLS_DIR/apksigner" ] && [ -x "$BUILD_TOOLS_DIR/zipalign" ]; then
             "$BUILD_TOOLS_DIR/zipalign" -f -p 4 app/build/outputs/apk/debug/app-debug.apk release-artifacts/aligned.apk
             "$BUILD_TOOLS_DIR/apksigner" sign \
-              --ks debug.keystore \
-              --ks-key-alias androiddebugkey \
-              --ks-pass pass:android \
-              --key-pass pass:android \
+              --ks "$RUNNER_TEMP/release-keystore.jks" \
+              --ks-key-alias "$RELEASE_KEY_ALIAS" \
+              --ks-pass pass:"$RELEASE_KEYSTORE_PASSWORD" \
+              --key-pass pass:"$RELEASE_KEY_PASSWORD" \
               --v1-signing-enabled true \
               --v2-signing-enabled true \
               --v3-signing-enabled true \
