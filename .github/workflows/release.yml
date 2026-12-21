@@ -173,6 +173,17 @@ jobs:
           - **SHA-256**: \`${APK_SHA256}\`
           EOF
 
+      - name: Check if release already exists
+        id: release_check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.version.outputs.tag }}" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create GitHub Release
         if: steps.version.outputs.should_release == 'true'
         uses: softprops/action-gh-release@v2
@@ -186,7 +197,7 @@ jobs:
           files: release-artifacts/*.apk
 
       - name: Publish Release to Telegram Group
-        if: steps.version.outputs.should_release == 'true'
+        if: steps.version.outputs.should_release == 'true' && steps.release_check.outputs.exists != 'true' && vars.TELEGRAM_AUTO == '1'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
