@@ -191,88 +191,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
-          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          APP_NAME: LIGHT Multitool
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
           REPO_SLUG: ${{ github.repository }}
-        run: |
-          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
-            echo "TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID secret not set; skipping Telegram release post."
-            exit 0
-          fi
-          python3 -m pip install --quiet requests
-          python3 - <<'EOF'
-          import html, json, os, requests
-
-          token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
-          chat_id = os.environ["TELEGRAM_CHAT_ID"].strip()
-          thread_id = os.environ.get("TELEGRAM_THREAD_ID", "").strip()
-          version = os.environ["RELEASE_VERSION"]
-          tag = os.environ["RELEASE_TAG"]
-          repo = os.environ["REPO_SLUG"]
-
-          apk_path = f"release-artifacts/LIGHT-Multitool-v{version}.apk"
-          release_url = f"https://github.com/{repo}/releases/tag/{tag}"
-          apk_url = f"https://github.com/{repo}/releases/download/{tag}/LIGHT-Multitool-v{version}.apk"
-
-          sha256_short = ""
-          if os.path.exists("release-notes.md"):
-              with open("release-notes.md", "r", encoding="utf-8") as f:
-                  for line in f:
-                      if "**SHA-256**:" in line:
-                          sha256_short = line.split("`")[1][:16] + "..."
-                          break
-
-          caption = (
-              f"<b>🚀 LIGHT Multitool {html.escape(tag)} Released!</b>\n\n"
-              f"<b>What's New:</b>\n"
-              f"• Command Center + Quick Chips &amp; Editable Pins\n"
-              f"• Shizuku &amp; Root Workbench (Tweaks, Logcat, App Manager)\n"
-              f"• Daily &amp; Privacy Vault (EXIF Scrubber, CleanLink/QR, 2FA, AES-256)\n"
-              f"• Hardware Lab (OLED Test, CPU, Ping, Sound dB) &amp; Security Lock\n\n"
-              f"📦 <b>Package:</b> <code>com.lightkrusher.vanguard</code>\n"
-              f"🔐 <b>Sign:</b> APK v1 + v2 + v3"
-              + (f" | <code>{html.escape(sha256_short)}</code>" if sha256_short else "")
-          )
-
-          reply_markup = json.dumps({
-              "inline_keyboard": [[
-                  {"text": "📥 Download APK", "url": apk_url},
-                  {"text": "📋 Release Notes", "url": release_url}
-              ]]
-          })
-
-          base_data = {
-              "chat_id": chat_id,
-              "parse_mode": "HTML",
-              "reply_markup": reply_markup,
-          }
-          if thread_id.isdigit():
-              base_data["message_thread_id"] = int(thread_id)
-
-          sent_doc = False
-          if os.path.exists(apk_path) and os.path.getsize(apk_path) <= 49 * 1024 * 1024:
-              with open(apk_path, "rb") as apk_file:
-                  resp = requests.post(
-                      f"https://api.telegram.org/bot{token}/sendDocument",
-                      data={**base_data, "caption": caption},
-                      files={"document": (os.path.basename(apk_path), apk_file, "application/vnd.android.package-archive")},
-                      timeout=120,
-                  )
-              if resp.ok and resp.json().get("ok"):
-                  sent_doc = True
-                  print("Telegram APK document posted:", resp.text)
-              else:
-                  print("sendDocument failed, falling back to sendMessage:", resp.text)
-
-          if not sent_doc:
-              msg_resp = requests.post(
-                  f"https://api.telegram.org/bot{token}/sendMessage",
-                  json={**base_data, "text": caption, "disable_web_page_preview": False},
-                  timeout=30,
-              )
-              msg_resp.raise_for_status()
-              print("Telegram release message posted:", msg_resp.text)
-          EOF
+          APK_GLOB: release-artifacts/*.apk
+        run: python3 .github/scripts/telegram_release.py
 
       - name: Send FCM Update Notification (topic app_updates)
         if: steps.version.outputs.should_release == 'true'
